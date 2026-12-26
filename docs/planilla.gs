@@ -6,6 +6,9 @@
  * @OnlyCurrentDoc
  */
 
+/** Mail que recibe el aviso de cada contacto nuevo. */
+const AVISOS = "agendifylabs@gmail.com";
+
 const COLUMNAS = [
   ["nombre", "Nombre"],
   ["whatsapp", "WhatsApp"],
@@ -49,11 +52,11 @@ function texto(valor) {
   return /^[=+\-@]/.test(limpio) ? "'" + limpio : limpio;
 }
 
-/** Manda un mail al dueño de la planilla. Si falla, el contacto ya quedó guardado. */
+/** Manda el aviso por mail. Si falla, el contacto ya quedó guardado. */
 function avisar(datos) {
   try {
     MailApp.sendEmail(
-      Session.getEffectiveUser().getEmail(),
+      AVISOS,
       "Nuevo contacto: " + datos.nombre,
       COLUMNAS.map(([campo, titulo]) => titulo + ": " + (datos[campo] || "-")).join("\n"),
     );

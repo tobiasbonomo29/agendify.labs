@@ -374,6 +374,9 @@ export default function Home() {
         <div className="container-page">
           <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-cielo/30 py-7">
             <p>{site.contact.credit}</p>
+            <a href={`mailto:${site.contact.email}`} className="underline underline-offset-4">
+              {site.contact.email}
+            </a>
             <a href="/privacidad" className="underline underline-offset-4">
               {site.privacy.title}
             </a>

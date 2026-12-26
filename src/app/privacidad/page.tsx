@@ -35,6 +35,11 @@ export default function PrivacyPage() {
         >
           {privacy.cta}
         </a>
+        <p className="mt-6 text-lg">
+          <a href={`mailto:${site.contact.email}`} className="underline underline-offset-4">
+            {site.contact.email}
+          </a>
+        </p>
       </main>
     </div>
   );

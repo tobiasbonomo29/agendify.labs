@@ -225,7 +225,7 @@ export const site = {
       },
       {
         title: "Cómo verlos, corregirlos o borrarlos",
-        text: "Escribinos por WhatsApp desde el mismo número que nos dejaste y lo hacemos.",
+        text: "Escribinos por WhatsApp desde el mismo número que nos dejaste, o por mail, y lo hacemos.",
       },
     ],
     cta: "Escribir por mis datos",
@@ -331,6 +331,7 @@ export const site = {
     title: "¿Tenés una idea para una app?",
     text: "Escribinos y la pensamos juntos.",
     cta: "Escribir por WhatsApp",
+    email: "agendifylabs@gmail.com",
     credit: "Hecho por Tobías Bonomo en Buenos Aires",
   },
 

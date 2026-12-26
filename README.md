@@ -44,6 +44,7 @@ El visitante arma su app, deja sus datos y recibe el link a una demo. Cada conta
 5. Tocá **Implementar > Nueva implementación > Aplicación web**. En **Ejecutar como**, elegí tu cuenta. En **Quién tiene acceso**, elegí **Cualquier persona**: la clave es lo que protege la planilla.
 6. Copiá la URL que termina en `/exec` en `LEADS_WEBHOOK_URL` y la clave en `LEADS_SECRET`, en `.env.local` y en Vercel. Volvé a desplegar.
 
+- Los avisos llegan al mail que figura en `AVISOS`, al principio del script. El mail que se ve en la web está en `contact.email`, dentro de `src/content/site.ts`.
 - Si cambiás el código de Apps Script, publicá una versión nueva desde **Implementar > Gestionar implementaciones**.
 - Si la planilla no responde, la persona recibe igual su demo y se le pide que escriba por WhatsApp. En los registros de Vercel aparece "Contacto sin guardar" o "No se pudo guardar".
 - Cada visitante puede enviar hasta 5 formularios cada 10 minutos. Es un freno básico; si hubiera abuso, sumá una regla de rate limit para `/api/contacto` en el firewall de Vercel.

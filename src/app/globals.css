@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@theme {
+  --color-tinta: #101b3d;
+  --color-azul: #0b66d8;
+  --color-rojo: #d62839;
+  --color-cielo: #dce7ff;
+  --color-fondo: #eef2fa;
+  --color-blanco: #ffffff;
+  --color-negro: #0b0b0f;
+}
+
+/* Pantallas con altura suficiente para dejar el celular del armador fijo. */
+@custom-variant tall (@media (min-height: 40rem));
+
+@layer base {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    background: var(--color-blanco);
+    color: var(--color-tinta);
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-azul);
+    outline-offset: 3px;
+  }
+
+  .bg-tinta :focus-visible,
+  .bg-azul :focus-visible {
+    outline-color: var(--color-blanco);
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: calc(1120px + 2.5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@utility button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.75rem;
+  font-weight: 800;
+  text-align: center;
+  transition: background-color 150ms ease;
+}
+
+/*
+ * Desplazamiento suave al hacer scroll, solo con CSS y sin transparencias para
+ * no bajar el contraste. Si el navegador no lo soporta o la persona pidió menos
+ * movimiento, el contenido se ve en su lugar desde el inicio.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Cada función elegida en el armador entra con un gesto corto. */
+  .pop {
+    animation: pop 220ms ease-out;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(1.5rem);
+  }
+}
+
+/* Tira de pantallas: se desliza en el celular y entra completa en escritorio. */
+.strip {
+  --gutter: max(1.25rem, calc((100% - 1120px) / 2));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+  }
+}

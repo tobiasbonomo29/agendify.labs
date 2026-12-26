@@ -1,5 +1,3 @@
-import { decodeApp, featureNames } from "@/lib/app-config";
-import { siteUrl } from "@/lib/env";
 import { readLead } from "@/lib/lead";
 
 export const maxDuration = 20;
@@ -61,8 +59,7 @@ export async function POST(request: Request) {
   if (raw.website) return Response.json({ saved: true });
 
   const lead = readLead(raw);
-  const app = typeof raw.code === "string" ? decodeApp(raw.code) : null;
-  if (!lead || !app) return fail("invalid", 400);
+  if (!lead) return fail("invalid", 400);
 
   const visitor = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (isLimited(visitor)) return fail("too_many_requests", 429);
@@ -72,11 +69,6 @@ export async function POST(request: Request) {
     whatsapp: `https://wa.me/${lead.phone}`,
     etapa: lead.stage,
     cuando: lead.timing,
-    app: app.name,
-    tipo: app.type.name,
-    funciones: featureNames(app.features),
-    color: app.color.name,
-    demo: `${siteUrl}/demo/${raw.code}`,
   });
   return Response.json({ saved });
 }

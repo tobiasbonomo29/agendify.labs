@@ -14,7 +14,7 @@ export const site = {
   hero: {
     title: "Tu idea, hecha app.",
     lead: "¿Tenés una idea para una app y no sabés a quién contratar ni cómo subirla? La diseñamos, la programamos y la publicamos por vos en App Store y Google Play.",
-    primaryCta: "Armá tu app",
+    primaryCta: "Contanos tu idea",
     secondaryCta: "Cómo trabajamos",
   },
 
@@ -52,103 +52,10 @@ export const site = {
     rating: { title: "¿Quién fue la figura?", players: [7, 4, 10, 9, 1], chosen: 10, cta: "Votar" },
   },
 
-  /** Armador interactivo: el visitante ve su app en vivo y la manda por WhatsApp. */
-  builder: {
-    title: "Armá tu app",
-    lead: "Elegí, mirá cómo queda y llevátela en el celular. Tarda menos de un minuto.",
-    nameLabel: "¿Cómo se llama?",
-    namePlaceholder: "Mi app",
-    typeLabel: "¿De qué es?",
-    featuresLabel: "¿Qué tiene que hacer?",
-    colorLabel: "¿De qué color?",
-    cta: "Llevármela en el celular",
-    types: [
-      {
-        id: "turnos",
-        name: "Turnos",
-        notice: "Mañana a las 10 tenés turno",
-        rows: [
-          ["Corte", "45 min"],
-          ["Color", "2 h"],
-        ],
-      },
-      {
-        id: "tienda",
-        name: "Tienda",
-        notice: "Tu pedido está en camino",
-        rows: [
-          ["Remera blanca", "$ 18.000"],
-          ["Gorra azul", "$ 12.000"],
-        ],
-      },
-      {
-        id: "comidas",
-        name: "Comidas",
-        notice: "Tu comida llega en 10 min",
-        rows: [
-          ["Empanadas", "Docena"],
-          ["Milanesa", "Con puré"],
-        ],
-      },
-      {
-        id: "clases",
-        name: "Clases",
-        notice: "Tu clase empieza en 1 hora",
-        rows: [
-          ["Yoga", "Martes, 18 h"],
-          ["Inglés", "Jueves, 19 h"],
-        ],
-      },
-      {
-        id: "comunidad",
-        name: "Comunidad",
-        notice: "Faltan 2 para el partido",
-        rows: [
-          ["Fútbol 5", "Sábado, 16 h"],
-          ["Asado", "Domingo, 13 h"],
-        ],
-      },
-      {
-        id: "otra",
-        name: "Otra cosa",
-        notice: "Tenés una novedad",
-        rows: [
-          ["Tu idea", "Acá"],
-          ["Lo que falte", "También"],
-        ],
-      },
-    ],
-    features: [
-      { id: "notices", name: "Avisos" },
-      { id: "calendar", name: "Agenda" },
-      { id: "map", name: "Mapa" },
-      { id: "photos", name: "Fotos" },
-      { id: "payments", name: "Pagos" },
-      { id: "chat", name: "Chat" },
-    ],
-    colors: [
-      { id: "azul", name: "Azul", hex: "#0B66D8" },
-      { id: "rojo", name: "Rojo", hex: "#D62839" },
-      { id: "verde", name: "Verde", hex: "#0F7B4F" },
-      { id: "violeta", name: "Violeta", hex: "#6D28D9" },
-      { id: "naranja", name: "Naranja", hex: "#C2410C" },
-      { id: "negro", name: "Negro", hex: "#0B0B0F" },
-    ],
-    preview: { days: ["L", "M", "M", "J", "V"], pay: "Pagar" },
-    message: {
-      intro: "Hola! Armé mi app en la web de Agendify Labs.",
-      name: "Nombre",
-      type: "Es de",
-      features: "Tiene que tener",
-      me: "Soy",
-      demo: "Mi demo",
-    },
-  },
-
-  /** Formulario para recibir la demo. Las opciones se guardan tal cual en la planilla. */
+  /** Formulario de contacto. Las opciones se guardan tal cual en la planilla. */
   lead: {
-    title: "Llevate tu app en el celular",
-    lead: "Te damos un link para abrirla, tocarla y mostrársela a quien quieras. Es una demo gratis, sin compromiso.",
+    title: "Contanos tu idea",
+    lead: "Dejanos tus datos y te escribimos por WhatsApp.",
     name: "Tu nombre",
     phone: "Tu WhatsApp",
     phonePlaceholder: "11 1234 5678",
@@ -157,55 +64,18 @@ export const site = {
     stages: ["Solo tengo la idea", "Ya tengo un negocio", "Ya tengo el diseño"],
     timing: "¿Cuándo querés arrancar?",
     timings: ["Cuanto antes", "En unos meses", "Estoy averiguando"],
-    submit: "Quiero mi app",
-    sending: "Preparando tu app…",
+    submit: "Quiero que me escriban",
+    sending: "Enviando…",
     error: "No pudimos enviar tus datos. Probá de nuevo en un rato o escribinos por WhatsApp.",
     consent: "Usamos tus datos solo para contactarte por tu app.",
     privacyLink: "Cómo los cuidamos",
-    doneTitle: "Tu app está lista",
-    doneLead:
-      "Es una demo: podés recorrerla, pero no guarda nada. Mostrásela a tu socio, a tu familia o a tus clientes.",
-    qr: "Escanealo con la cámara para abrirla en tu celular",
-    open: "Abrir mi app",
-    share: "Compartirla",
-    copied: "Link copiado",
-    whatsapp: "Hablar de mi app",
-    saved: "Ya tenemos tus datos. Te escribimos por WhatsApp para charlar tu idea.",
-    notSaved: "No nos llegaron tus datos. Tocá “Hablar de mi app” y seguimos por WhatsApp.",
-    install:
-      "Para tenerla como una app: en iPhone, Compartir y Agregar a inicio. En Android, menú y Agregar a la pantalla principal.",
-  },
-
-  /** Textos dentro de la demo que se abre en el celular. */
-  demoApp: {
-    description: "Una demo para tocar y recorrer, hecha con Agendify Labs.",
-    back: "Volver",
-    again: "Volver a empezar",
-    madeBy: "Demo de Agendify Labs",
-    makeYours: "Armá la tuya",
-    notices: ["Te damos la bienvenida", "Acá van a llegar tus novedades"],
-    calendar: {
-      day: "Elegí el día",
-      days: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
-      hour: "Elegí la hora",
-      hours: ["10 h", "11 h", "15 h", "16 h", "18 h", "20 h"],
-      cta: "Reservar",
-      done: "Reservado:",
-    },
-    map: { detail: "A 8 cuadras de donde estás" },
-    photos: "Acá van las fotos de tu app",
-    payments: {
-      method: "¿Cómo querés pagar?",
-      methods: ["Tarjeta", "QR", "Efectivo"],
-      cta: "Pagar",
-      done: "Pago de prueba listo. No se cobró nada.",
-    },
-    chat: {
-      hello: "Hola, ¿en qué te ayudamos?",
-      placeholder: "Escribí un mensaje",
-      send: "Enviar",
-      reply: "Esto es una demo: en tu app, acá respondés vos.",
-    },
+    doneTitle: "Listo, ya tenemos tus datos",
+    saved:
+      "Te escribimos por WhatsApp para charlar tu idea. Si querés adelantarte, escribinos vos.",
+    notSavedTitle: "No nos llegaron tus datos",
+    notSaved: "Escribinos por WhatsApp y seguimos por ahí.",
+    whatsapp: "Escribir por WhatsApp",
+    message: "Hola! Tengo una idea para una app. Soy",
   },
 
   privacy: {
@@ -213,7 +83,7 @@ export const site = {
     sections: [
       {
         title: "Qué guardamos",
-        text: "Tu nombre, tu WhatsApp, en qué etapa estás, cuándo querés arrancar y la app que armaste.",
+        text: "Tu nombre, tu WhatsApp, en qué etapa estás y cuándo querés arrancar.",
       },
       {
         title: "Para qué",

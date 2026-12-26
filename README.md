@@ -1,6 +1,6 @@
 # Agendify Labs
 
-Landing page de Agendify Labs. Next.js (App Router), TypeScript y Tailwind CSS. La página es estática y no usa base de datos. En el servidor corren solo `/api/contacto`, que guarda los contactos en una planilla de Google, y `/demo/...`, que arma la demo a partir del link.
+Landing page de Agendify Labs. Next.js (App Router), TypeScript y Tailwind CSS. La página es estática y no usa base de datos. En el servidor corre solo `/api/contacto`, que guarda los contactos en una planilla de Google.
 
 ## Variables
 
@@ -31,11 +31,11 @@ Antes de publicar: `npm run lint` y `npm run build`.
 - **Colores:** `src/app/globals.css`. La imagen para redes (`src/app/opengraph-image.tsx`) y el logo (`src/components/logo.tsx`) tienen los suyos escritos aparte.
 - **Logo:** el trazado está en `src/components/logo.tsx`. Si cambia, hay que actualizar también `icon.svg`, `favicon.ico` y `apple-icon.png` en `src/app`.
 - **Trabajos y presentación:** `works` y `about`, dentro de `src/content/site.ts`. Las imágenes están en `src/assets/apps`.
-- **Armador de apps:** opciones, colores y mensaje en `builder`, dentro de `src/content/site.ts`. El dibujo está en `src/components/app-builder.tsx`, el formulario en `lead-panel.tsx` y la demo en `demo-app.tsx`.
+- **Formulario de contacto:** textos y opciones en `lead`, dentro de `src/content/site.ts`. El código está en `src/components/lead-form.tsx`.
 
 ## Contactos
 
-El visitante arma su app, deja sus datos y recibe el link a una demo. Cada contacto queda como una fila en tu planilla y te llega un mail. La demo no se guarda en ningún lado: la app completa viaja en el link.
+El visitante deja sus datos en el formulario. Cada contacto queda como una fila en tu planilla y te llega un mail. Las columnas de la app (nombre, tipo, funciones, color y demo) son de una versión anterior y quedan vacías.
 
 1. Creá una planilla nueva en [sheets.new](https://sheets.new).
 2. Entrá a **Extensiones > Apps Script**, borrá lo que haya y pegá el contenido de `docs/planilla.gs`.
@@ -46,7 +46,7 @@ El visitante arma su app, deja sus datos y recibe el link a una demo. Cada conta
 
 - Los avisos llegan al mail que figura en `AVISOS`, al principio del script. El mail que se ve en la web está en `contact.email`, dentro de `src/content/site.ts`.
 - Si cambiás el código de Apps Script, publicá una versión nueva desde **Implementar > Gestionar implementaciones**.
-- Si la planilla no responde, la persona recibe igual su demo y se le pide que escriba por WhatsApp. En los registros de Vercel aparece "Contacto sin guardar" o "No se pudo guardar".
+- Si la planilla no responde, se le avisa a la persona y se le pide que escriba por WhatsApp. En los registros de Vercel aparece "Contacto sin guardar" o "No se pudo guardar".
 - Cada visitante puede enviar hasta 5 formularios cada 10 minutos. Es un freno básico; si hubiera abuso, sumá una regla de rate limit para `/api/contacto` en el firewall de Vercel.
 - El aviso de privacidad está en `privacy`, dentro de `src/content/site.ts`.
 
@@ -58,7 +58,7 @@ El visitante arma su app, deja sus datos y recibe el link a una demo. Cada conta
 4. Tocá **Deploy**.
 5. En la pestaña **Analytics** del proyecto, activá Web Analytics y volvé a desplegar.
 
-Los clicks hacia WhatsApp se registran como el evento `whatsapp_click`, con `origin` igual a `contacto` o `demo`. Cada formulario se registra como `lead` y cada demo compartida, como `demo_share`. Los eventos personalizados requieren un plan pago de Vercel; con el plan gratuito se ven solo las visitas. Conviene confirmarlo en los [precios de Web Analytics](https://vercel.com/docs/analytics/limits-and-pricing).
+Los clicks hacia WhatsApp se registran como el evento `whatsapp_click`, con `origin` igual a `contacto` o `formulario`. Cada formulario se registra como `lead`. Los eventos personalizados requieren un plan pago de Vercel; con el plan gratuito se ven solo las visitas. Conviene confirmarlo en los [precios de Web Analytics](https://vercel.com/docs/analytics/limits-and-pricing).
 
 ## Conectar el dominio
 

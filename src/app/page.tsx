@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import apatapo from "@/assets/apps/apatapo.webp";
 import psicologa from "@/assets/apps/psicologa.webp";
 import radio from "@/assets/apps/radio.webp";
-import { AppBuilder } from "@/components/app-builder";
+import { LeadForm } from "@/components/lead-form";
 import { Logo } from "@/components/logo";
 import {
   ChatScreen,
@@ -28,7 +28,7 @@ function Header() {
       <div className="container-page flex h-18 items-center justify-between gap-2">
         <Logo />
         <a
-          href="#contacto"
+          href="#contanos"
           className="inline-flex min-h-11 items-center rounded-xl bg-tinta px-3.5 text-sm font-extrabold whitespace-nowrap text-blanco transition-colors hover:bg-azul sm:px-5 sm:text-base"
         >
           {site.header.cta}
@@ -50,7 +50,7 @@ function Hero() {
         <div className="mt-7 grid gap-8 sm:mt-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <p className="max-w-2xl text-lg leading-relaxed sm:text-xl sm:leading-relaxed">{lead}</p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <a href="#arma-tu-app" className="button bg-blanco text-tinta hover:bg-cielo">
+            <a href="#contanos" className="button bg-blanco text-tinta hover:bg-cielo">
               {primaryCta}
             </a>
             <a
@@ -97,26 +97,6 @@ function Showcase() {
         ))}
       </ul>
     </div>
-  );
-}
-
-function Builder() {
-  const { title, lead } = site.builder;
-
-  return (
-    <section
-      id="arma-tu-app"
-      aria-labelledby="arma-tu-app-titulo"
-      className="scroll-mt-0 bg-cielo py-20 sm:py-28"
-    >
-      <div className="container-page">
-        <h2 id="arma-tu-app-titulo" className={sectionTitle}>
-          {title}
-        </h2>
-        <p className="mt-4 text-lg sm:text-xl">{lead}</p>
-        <AppBuilder whatsappNumber={whatsappNumber} />
-      </div>
-    </section>
   );
 }
 
@@ -362,12 +342,12 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Builder />
         <Works />
         <Services />
         <Process />
         <Publishing />
         <About />
+        <LeadForm whatsappNumber={whatsappNumber} />
         <Contact />
       </main>
       <footer className="bg-tinta text-cielo">

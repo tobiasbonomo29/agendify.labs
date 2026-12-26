@@ -132,12 +132,8 @@ export const site = {
     ],
   },
 
-  about: {
-    title: "Hola, soy Tobías.",
-    paragraphs: [
-      "Soy desarrollador full stack y técnico en sistemas, de Buenos Aires. Cuando nos escribís, te respondo yo.",
-      "Soy co-founder de Agendify Design y programo sistemas para la industria farmacéutica. Estudio Ingeniería en Sistemas en UADE.",
-    ],
+  experience: {
+    label: "Experiencia",
     facts: [
       { value: "25+", label: "proyectos completados" },
       { value: "40+", label: "clientes con Agendify Design" },

@@ -158,28 +158,12 @@ function Works() {
   );
 }
 
-function About() {
-  const { title, paragraphs, facts } = site.about;
+function Experience() {
+  const { label, facts } = site.experience;
 
   return (
-    <section
-      aria-labelledby="quien-soy"
-      className="container-page grid gap-12 py-20 sm:py-32 lg:grid-cols-[1.4fr_1fr] lg:gap-20"
-    >
-      <div>
-        <h2 id="quien-soy" className={sectionTitle}>
-          {title}
-        </h2>
-        {paragraphs.map((paragraph) => (
-          <p
-            key={paragraph}
-            className="mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl sm:leading-relaxed"
-          >
-            {paragraph}
-          </p>
-        ))}
-      </div>
-      <dl className="grid grid-cols-2 gap-6 lg:grid-cols-1 lg:content-start lg:gap-0">
+    <section aria-label={label} className="container-page py-16 sm:py-24">
+      <dl className="grid grid-cols-2 gap-6 lg:gap-16">
         {facts.map((fact) => (
           <div
             key={fact.label}
@@ -346,7 +330,7 @@ export default function Home() {
         <Services />
         <Process />
         <Publishing />
-        <About />
+        <Experience />
         <LeadForm whatsappNumber={whatsappNumber} />
         <Contact />
       </main>

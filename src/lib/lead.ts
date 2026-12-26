@@ -2,6 +2,8 @@ import { site } from "@/content/site";
 
 const { stages, timings } = site.lead;
 
+export const MAX_IDEA_LENGTH = 500;
+
 /**
  * Deja el número listo para wa.me. Con 10 dígitos asume un celular argentino
  * escrito con código de área. Devuelve null si no alcanza para llamar.
@@ -13,7 +15,7 @@ export function normalizePhone(value: string): string | null {
   return digits.length >= 11 && digits.length <= 15 ? digits : null;
 }
 
-export type Lead = { name: string; phone: string; stage: string; timing: string };
+export type Lead = { name: string; phone: string; stage: string; timing: string; idea: string };
 
 export function readLead(raw: Record<string, unknown>): Lead | null {
   const name =
@@ -21,5 +23,6 @@ export function readLead(raw: Record<string, unknown>): Lead | null {
   const phone = typeof raw.phone === "string" ? normalizePhone(raw.phone.slice(0, 30)) : null;
   const stage = stages.find((option) => option === raw.stage);
   const timing = timings.find((option) => option === raw.timing);
-  return name.length >= 2 && phone && stage && timing ? { name, phone, stage, timing } : null;
+  const idea = typeof raw.idea === "string" ? raw.idea.trim().slice(0, MAX_IDEA_LENGTH) : "";
+  return name.length >= 2 && phone && stage && timing ? { name, phone, stage, timing, idea } : null;
 }

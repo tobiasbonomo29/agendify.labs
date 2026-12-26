@@ -35,7 +35,7 @@ Antes de publicar: `npm run lint` y `npm run build`.
 
 ## Contactos
 
-El visitante deja sus datos en el formulario. Cada contacto queda como una fila en tu planilla y te llega un mail. Las columnas de la app (nombre, tipo, funciones, color y demo) son de una versión anterior y quedan vacías.
+El visitante deja sus datos en el formulario. Cada contacto queda como una fila en tu planilla y te llega un mail.
 
 1. Creá una planilla nueva en [sheets.new](https://sheets.new).
 2. Entrá a **Extensiones > Apps Script**, borrá lo que haya y pegá el contenido de `docs/planilla.gs`.

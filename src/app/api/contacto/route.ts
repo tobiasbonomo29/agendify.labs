@@ -69,6 +69,7 @@ export async function POST(request: Request) {
     whatsapp: `https://wa.me/${lead.phone}`,
     etapa: lead.stage,
     cuando: lead.timing,
+    idea: lead.idea,
   });
   return Response.json({ saved });
 }

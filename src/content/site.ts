@@ -64,6 +64,8 @@ export const site = {
     stages: ["Solo tengo la idea", "Ya tengo un negocio", "Ya tengo el diseño"],
     timing: "¿Cuándo querés arrancar?",
     timings: ["Cuanto antes", "En unos meses", "Estoy averiguando"],
+    idea: "¿Cuál es tu idea?",
+    ideaHint: "Opcional. Con una o dos frases alcanza.",
     submit: "Quiero que me escriban",
     sending: "Enviando…",
     error: "No pudimos enviar tus datos. Probá de nuevo en un rato o escribinos por WhatsApp.",
@@ -83,7 +85,7 @@ export const site = {
     sections: [
       {
         title: "Qué guardamos",
-        text: "Tu nombre, tu WhatsApp, en qué etapa estás y cuándo querés arrancar.",
+        text: "Tu nombre, tu WhatsApp, en qué etapa estás, cuándo querés arrancar y lo que nos cuentes de tu idea.",
       },
       {
         title: "Para qué",

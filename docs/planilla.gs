@@ -14,11 +14,7 @@ const COLUMNAS = [
   ["whatsapp", "WhatsApp"],
   ["etapa", "Etapa"],
   ["cuando", "Cuándo quiere arrancar"],
-  ["app", "Nombre de la app"],
-  ["tipo", "Tipo"],
-  ["funciones", "Funciones"],
-  ["color", "Color"],
-  ["demo", "Demo"],
+  ["idea", "Idea"],
 ];
 
 function doPost(e) {
@@ -85,7 +81,7 @@ function probar() {
       contents: JSON.stringify({
         secret: propiedades.getProperty("CLAVE"),
         nombre: "Prueba",
-        app: "Mi app",
+        idea: "Una idea de prueba",
       }),
     },
   });

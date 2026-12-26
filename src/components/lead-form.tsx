@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import { site } from "@/content/site";
-import { normalizePhone } from "@/lib/lead";
+import { MAX_IDEA_LENGTH, normalizePhone } from "@/lib/lead";
 import { buildWhatsappUrl } from "@/lib/whatsapp";
 
 const { lead: copy } = site;
@@ -129,6 +129,22 @@ export function LeadForm({ whatsappNumber }: { whatsappNumber: string }) {
             </div>
             <Options name="stage" title={copy.stage} options={copy.stages} />
             <Options name="timing" title={copy.timing} options={copy.timings} />
+            <div>
+              <label htmlFor="lead-idea" className="block font-extrabold">
+                {copy.idea}
+              </label>
+              <p id="lead-idea-hint" className="mt-1 mb-2 text-sm">
+                {copy.ideaHint}
+              </p>
+              <textarea
+                id="lead-idea"
+                name="idea"
+                rows={3}
+                maxLength={MAX_IDEA_LENGTH}
+                aria-describedby="lead-idea-hint"
+                className="block w-full rounded-xl bg-fondo px-4 py-3 text-lg"
+              />
+            </div>
             <div className="absolute -left-[9999px]" aria-hidden="true">
               <label>
                 Website

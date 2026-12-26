@@ -56,36 +56,177 @@
   transition: background-color 150ms ease;
 }
 
-/*
- * Desplazamiento suave al hacer scroll, solo con CSS y sin transparencias para
- * no bajar el contraste. Si el navegador no lo soporta o la persona pidió menos
- * movimiento, el contenido se ve en su lugar desde el inicio.
- */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
+}
 
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
+/*
+ * A lápiz: todo lo que trae el cliente. El filtro #lapiz tuerce apenas el trazo
+ * y se aplica solo al borde, para que el texto siga siendo fácil de leer.
+ */
+@utility pencil-box {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid currentColor;
+    border-radius: inherit;
+    filter: url(#lapiz);
+    pointer-events: none;
   }
 }
 
-@keyframes reveal {
+.pencil-text {
+  color: var(--color-fondo);
+  -webkit-text-stroke: 0.045em var(--color-tinta);
+  paint-order: stroke fill;
+  filter: url(#lapiz);
+}
+
+/* Inicio: la barra pasa del dibujo a la app. --v va de 0 a 100. */
+@property --v {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 43;
+}
+
+.wipe {
+  --thumb: 4rem;
+  --x: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--v) / 100);
+  position: relative;
+}
+
+.wipe-app {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--x));
+}
+
+/* El foco del teclado va a la capa de abajo; se copia en la de arriba para que se vea. */
+.wipe:has(> div:first-child a:first-child:focus-visible) .wipe-app a:first-child,
+.wipe:has(> div:first-child a:last-child:focus-visible) .wipe-app a:last-child {
+  outline: 3px solid var(--color-blanco);
+  outline-offset: 3px;
+}
+
+.wipe-line {
+  position: absolute;
+  inset-block: 0;
+  left: var(--x);
+  width: 4px;
+  margin-left: -2px;
+  background: var(--color-negro);
+  pointer-events: none;
+}
+
+.wipe-range {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 10.6rem;
+  width: 100%;
+  height: var(--thumb);
+  appearance: none;
+  background: none;
+  pointer-events: none;
+  touch-action: pan-y;
+  outline: none;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    border-radius: 1.1rem;
+    background: var(--color-negro) var(--braces) center / 62% no-repeat;
+    pointer-events: auto;
+    cursor: ew-resize;
+  }
+
+  &::-moz-range-thumb {
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 0;
+    border-radius: 1.1rem;
+    background: var(--color-negro) var(--braces) center / 62% no-repeat;
+    pointer-events: auto;
+    cursor: ew-resize;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    outline: 4px solid var(--color-blanco);
+    box-shadow: 0 0 0 8px var(--color-tinta);
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    outline: 4px solid var(--color-blanco);
+    box-shadow: 0 0 0 8px var(--color-tinta);
+  }
+
+  --braces: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 8c-5 0-6 2-6 5v3c0 2-1 4-4 4 3 0 4 2 4 4v3c0 3 1 5 6 5M26 8c5 0 6 2 6 5v3c0 2 1 4 4 4-3 0-4 2-4 4v3c0 3-1 5-6 5'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 64rem) {
+  .wipe-range {
+    bottom: 13.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wipe {
+    animation: wipe 1.4s cubic-bezier(0.7, 0, 0.2, 1) 0.2s backwards;
+  }
+
+  .wipe-range {
+    animation: thumb 0.2s ease-out 1.5s backwards;
+  }
+}
+
+@keyframes wipe {
   from {
-    transform: translateY(1.5rem);
+    --v: 100;
   }
 }
 
-/* Tira de pantallas: se desliza en el celular y entra completa en escritorio. */
-.strip {
-  --gutter: max(1.25rem, calc((100% - 1120px) / 2));
-  padding-inline: var(--gutter);
-  scroll-padding-inline: var(--gutter);
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
+@keyframes thumb {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* Trabajos: cada lámina queda fija y la siguiente la tapa, si entra en la pantalla. */
+@media (min-height: 44rem) {
+  .stack > li {
+    position: sticky;
+    top: 4.5rem;
+  }
+}
+
+/* Renglón para completar dentro de la frase del formulario. */
+.blank {
+  appearance: none;
+  border-radius: 0;
+  border-bottom: 4px solid var(--color-tinta);
+  background: transparent;
+  color: var(--color-azul);
+  text-overflow: ellipsis;
+
+  &::placeholder,
+  &:is(select):invalid {
+    color: color-mix(in srgb, var(--color-tinta) 62%, var(--color-blanco));
+    opacity: 1;
+  }
+
+  &:is(select) {
+    padding-right: 1.1em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101B3D' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")
+      right 0 center / 0.8em no-repeat;
+  }
+
+  & option {
+    font-size: 1rem;
+    color: var(--color-tinta);
+  }
 }

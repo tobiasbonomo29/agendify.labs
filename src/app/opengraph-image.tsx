@@ -53,7 +53,7 @@ export default async function OpengraphImage() {
               letterSpacing: -5,
             }}
           >
-            {site.hero.title}
+            {`${site.hero.titleIdea} ${site.hero.titleApp}`}
           </div>
           <div style={{ display: "flex", alignItems: "flex-end", marginRight: 40 }}>
             <Jersey size={430} />

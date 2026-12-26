@@ -30,7 +30,7 @@ Antes de publicar: `npm run lint` y `npm run build`.
 - **Textos:** `src/content/site.ts`, incluidos el mensaje de WhatsApp y los textos de SEO.
 - **Colores:** `src/app/globals.css`. La imagen para redes (`src/app/opengraph-image.tsx`) y el logo (`src/components/logo.tsx`) tienen los suyos escritos aparte.
 - **Logo:** el trazado está en `src/components/logo.tsx`. Si cambia, hay que actualizar también `icon.svg`, `favicon.ico` y `apple-icon.png` en `src/app`.
-- **Trabajos y números:** `works` y `experience`, dentro de `src/content/site.ts`. Las imágenes están en `src/assets/apps`.
+- **Trabajos y números:** `works`, dentro de `src/content/site.ts`. Las imágenes están en `src/assets/apps`.
 - **Formulario de contacto:** textos y opciones en `lead`, dentro de `src/content/site.ts`. El código está en `src/components/lead-form.tsx`.
 
 ## Contactos

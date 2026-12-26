@@ -5,22 +5,16 @@ import psicologa from "@/assets/apps/psicologa.webp";
 import radio from "@/assets/apps/radio.webp";
 import { LeadForm } from "@/components/lead-form";
 import { Logo } from "@/components/logo";
-import {
-  ChatScreen,
-  DraftScreen,
-  MapScreen,
-  PaymentScreen,
-  RatingScreen,
-  StoreScreen,
-} from "@/components/screens";
+import { DraftScreen, PencilFilter, RatingScreen, StoreScreen } from "@/components/screens";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
 import { WhatsappLink } from "@/components/whatsapp-link";
+import { Wipe } from "@/components/wipe";
 import { site } from "@/content/site";
 import { whatsappNumber } from "@/lib/env";
 import { buildWhatsappUrl } from "@/lib/whatsapp";
 
 const sectionTitle =
-  "text-[2.5rem] leading-[1.05] font-extrabold tracking-tighter text-balance sm:text-6xl";
+  "text-[clamp(2.75rem,8vw,6rem)] leading-[0.95] font-extrabold tracking-tighter text-balance";
 
 function Header() {
   return (
@@ -38,141 +32,147 @@ function Header() {
   );
 }
 
-function Hero() {
-  const { title, lead, primaryCta, secondaryCta } = site.hero;
+/** El inicio, a lápiz (`idea`) o terminado (`app`). Ambas versiones miden lo mismo. */
+function HeroScene({ version }: { version: "idea" | "app" }) {
+  const { titleIdea, titleApp, lead, primaryCta, secondaryCta, hint } = site.hero;
+  const drawn = version === "idea";
+  const Title = drawn ? "h1" : "p";
+  const focus = drawn ? undefined : -1;
 
   return (
-    <section className="overflow-clip bg-azul text-blanco">
-      <div className="container-page pt-12 sm:pt-16">
-        <h1 className="text-[clamp(3.25rem,11vw,8.25rem)] leading-[0.95] font-extrabold tracking-tighter">
-          {title}
-        </h1>
-        <div className="mt-7 grid gap-8 sm:mt-10 lg:grid-cols-[1fr_auto] lg:items-end">
-          <p className="max-w-2xl text-lg leading-relaxed sm:text-xl sm:leading-relaxed">{lead}</p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a href="#contanos" className="button bg-blanco text-tinta hover:bg-cielo">
+    <div className={`h-full ${drawn ? "bg-fondo text-tinta" : "bg-azul text-blanco"}`}>
+      <div className="container-page flex h-full flex-col pt-9 sm:pt-12">
+        <Title
+          className={`text-[clamp(3.35rem,16.4vw,6rem)] leading-[0.92] font-extrabold tracking-tighter sm:text-[clamp(4.25rem,11vw,8.25rem)] sm:whitespace-nowrap ${drawn ? "pencil-text" : ""}`}
+        >
+          {titleIdea} <span className="max-sm:block">{titleApp}</span>
+        </Title>
+        <div className="mt-6 grid gap-7 sm:mt-10 lg:grid-cols-2 lg:gap-0">
+          <p className="max-w-xl text-lg leading-relaxed lg:max-w-[17rem] xl:max-w-[19.5rem]">
+            {lead}
+          </p>
+          <div className="flex gap-3 max-sm:flex-col lg:ml-auto lg:w-72 lg:flex-col">
+            <a
+              href="#contanos"
+              tabIndex={focus}
+              className={`button ${drawn ? "pencil-box hover:text-azul" : "bg-blanco text-tinta hover:bg-cielo"}`}
+            >
               {primaryCta}
             </a>
             <a
               href="#como-trabajamos"
-              className="button border-2 border-blanco hover:bg-blanco hover:text-tinta"
+              tabIndex={focus}
+              className="button underline decoration-2 underline-offset-4 hover:no-underline"
             >
               {secondaryCta}
             </a>
           </div>
         </div>
+        <div className="pointer-events-none relative mt-8 h-[400px] sm:mt-10 lg:-mt-32 lg:h-[500px]">
+          <div className="absolute left-[46%] origin-top -translate-x-1/2 lg:scale-[1.18]">
+            {drawn ? <DraftScreen stage="sketch" /> : <RatingScreen />}
+          </div>
+          <p className="absolute right-0 bottom-7 hidden w-72 text-center font-mono text-sm font-medium lg:block">
+            {hint}
+          </p>
+        </div>
       </div>
-      <Showcase />
-    </section>
-  );
-}
-
-function Showcase() {
-  const { title, label, captions } = site.showcase;
-  const screens = [
-    { caption: captions.map, screen: <MapScreen /> },
-    { caption: captions.payment, screen: <PaymentScreen /> },
-    { caption: captions.chat, screen: <ChatScreen /> },
-    { caption: captions.rating, screen: <RatingScreen /> },
-  ];
-
-  return (
-    <div className="mt-14 sm:mt-16">
-      <div className="container-page">
-        <p className="flex flex-wrap items-baseline justify-between gap-x-6 border-t-2 border-blanco pt-4">
-          <span className="text-xl font-extrabold tracking-tight">{title}</span>
-          <span className="font-mono text-sm font-medium">{label}</span>
-        </p>
-      </div>
-      <ul
-        tabIndex={0}
-        aria-label={label}
-        className="strip mt-7 flex h-[460px] gap-6 overflow-x-auto overflow-y-hidden"
-      >
-        {screens.map(({ caption, screen }) => (
-          <li key={caption} className="shrink-0 snap-start">
-            <p className="mb-3">{caption}</p>
-            {screen}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
 
-/** Cada app se muestra sobre su propio color de marca. */
-const workPictures: Record<
-  (typeof site.works.items)[number]["id"],
-  { image: StaticImageData; tile: string; picture: string }
-> = {
-  psicologa: { image: psicologa, tile: "bg-[#2c7a5b] items-end", picture: "w-[78%] rounded-t-3xl" },
-  apatapo: { image: apatapo, tile: "bg-[#c6f432] items-end", picture: "w-[78%] rounded-t-3xl" },
-  radio: { image: radio, tile: "bg-[#0a8fd6] items-center", picture: "w-[62%] rounded-[22%]" },
-};
-
-function Works() {
-  const { title, items } = site.works;
-
+function Hero() {
   return (
-    <section aria-labelledby="trabajos" className="container-page pt-20 sm:pt-32">
-      <h2 id="trabajos" className={sectionTitle}>
-        {title}
-      </h2>
-      <ul className="mt-10 grid gap-12 sm:mt-16 md:grid-cols-3 md:gap-6">
-        {items.map((item) => {
-          const { image, tile, picture } = workPictures[item.id];
-
-          return (
-            <li key={item.id}>
-              <div
-                className={`flex h-[380px] justify-center overflow-hidden rounded-2xl pt-10 ${tile} ${item.id === "radio" ? "pb-10" : ""}`}
-              >
-                <Image
-                  src={image}
-                  alt=""
-                  sizes="(min-width: 768px) 280px, 78vw"
-                  className={`${picture} ${item.id === "radio" ? "" : "h-full object-cover object-top"}`}
-                />
-              </div>
-              <h3 className="mt-6 text-2xl leading-tight font-extrabold tracking-tight">
-                {item.name}
-              </h3>
-              <p className="mt-2 text-lg leading-relaxed">{item.text}</p>
-              {item.link ? (
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-11 items-center font-extrabold text-azul underline decoration-2 underline-offset-4 hover:text-tinta"
-                >
-                  {item.status}
-                </a>
-              ) : (
-                <p className="mt-3 flex min-h-11 items-center font-extrabold">{item.status}</p>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+    <section className="overflow-clip">
+      <Wipe
+        label={site.hero.slider}
+        idea={<HeroScene version="idea" />}
+        app={<HeroScene version="app" />}
+      />
     </section>
   );
 }
 
-function Experience() {
-  const { label, facts } = site.experience;
+/** Cada app ocupa una lámina de su propio color de marca. */
+const workStyles: Record<
+  (typeof site.works.items)[number]["id"],
+  { image: StaticImageData; sheet: string; picture: string }
+> = {
+  psicologa: {
+    image: psicologa,
+    sheet: "bg-[#2c7a5b] text-blanco",
+    picture: "w-[250px] self-end rounded-t-[2rem] sm:w-[340px]",
+  },
+  apatapo: {
+    image: apatapo,
+    sheet: "bg-[#c6f432] text-tinta",
+    picture: "w-[250px] self-end rounded-t-[2rem] sm:w-[340px]",
+  },
+  radio: {
+    image: radio,
+    sheet: "bg-[#0a8fd6] text-tinta",
+    picture: "w-[210px] self-center rounded-[22%] sm:w-[320px]",
+  },
+};
+
+function Works() {
+  const { title, items, numbers } = site.works;
 
   return (
-    <section aria-label={label} className="container-page py-16 sm:py-24">
-      <dl className="grid grid-cols-2 gap-6 lg:gap-16">
-        {facts.map((fact) => (
+    <section aria-labelledby="trabajos" className="py-20 sm:py-32">
+      <div className="container-page">
+        <h2 id="trabajos" className={`${sectionTitle} max-w-4xl`}>
+          {title}
+        </h2>
+      </div>
+      <ul className="stack mt-10 sm:mt-16">
+        {items.map((item) => {
+          const { image, sheet, picture } = workStyles[item.id];
+
+          return (
+            <li key={item.id} className={sheet}>
+              <div className="container-page grid min-h-[36rem] gap-8 pt-9 sm:pt-12 md:grid-cols-[1.3fr_1fr]">
+                <div className="flex flex-col gap-5 md:pb-12">
+                  <h3 className="text-[clamp(2.75rem,8.4vw,6.75rem)] leading-[0.9] font-extrabold tracking-tighter">
+                    {item.name}
+                  </h3>
+                  <p className="max-w-md text-lg leading-relaxed md:mt-auto md:text-xl md:leading-relaxed">
+                    {item.text}
+                  </p>
+                  {item.link ? (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center self-start font-extrabold underline decoration-2 underline-offset-4 hover:no-underline focus-visible:outline-current"
+                    >
+                      {item.status}
+                    </a>
+                  ) : (
+                    <p className="flex min-h-11 items-center font-extrabold">{item.status}</p>
+                  )}
+                </div>
+                <div className="flex h-[300px] justify-center overflow-hidden md:h-auto md:max-h-[33rem]">
+                  <Image
+                    src={image}
+                    alt=""
+                    sizes="(min-width: 640px) 340px, 250px"
+                    className={`${picture} h-auto ${item.id === "radio" ? "" : "max-md:self-start"}`}
+                  />
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <dl className="container-page mt-16 flex flex-col gap-3 sm:mt-24">
+        {numbers.map((number) => (
           <div
-            key={fact.label}
-            className="flex flex-col-reverse justify-end border-t-2 border-tinta py-5"
+            key={number.label}
+            className="flex flex-row-reverse items-baseline justify-end gap-x-3 sm:gap-x-4 text-[clamp(1.5rem,5vw,3.75rem)] leading-none font-extrabold tracking-tighter"
           >
-            <dt className="mt-2 text-lg leading-snug">{fact.label}</dt>
-            <dd className="text-6xl leading-none font-extrabold tracking-tighter text-azul sm:text-7xl">
-              {fact.value}
-            </dd>
+            <dt>{number.label}</dt>
+            <dd className="text-azul">{number.value}</dd>
           </div>
         ))}
       </dl>
@@ -180,111 +180,128 @@ function Experience() {
   );
 }
 
-function Services() {
-  const { title, items } = site.services;
-
+/** Mensaje del cliente: a lápiz, a la izquierda. */
+function ClientMessage({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <section
-      aria-labelledby="que-hacemos"
-      className="container-page grid gap-10 py-20 sm:py-32 lg:grid-cols-[1fr_1.8fr] lg:gap-16"
+    <div
+      className={`pencil-box w-fit max-w-[19rem] self-start rounded-[1.75rem] p-5 text-xl leading-snug sm:max-w-md sm:p-7 sm:text-2xl sm:leading-snug ${className}`}
     >
-      <h2 id="que-hacemos" className={sectionTitle}>
-        {title}
-      </h2>
-      <ul>
-        {items.map((item) => (
-          <li
-            key={item.title}
-            className="border-t-2 border-tinta py-7 last:pb-0 sm:grid sm:grid-cols-2 sm:gap-8 sm:py-9"
-          >
-            <h3 className="text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">
-              {item.title}
-            </h3>
-            <p className="mt-2 text-lg leading-relaxed sm:mt-0.5">{item.text}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
+      <p className="sr-only">{site.process.client}:</p>
+      {children}
+    </div>
+  );
+}
+
+/** Respuesta nuestra: terminada, a la derecha. */
+function AgencyMessage({
+  title,
+  text,
+  children,
+  className = "",
+}: {
+  title: string;
+  text: string;
+  children?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`w-full max-w-[20rem] self-end overflow-hidden rounded-[1.75rem] rounded-br-md bg-tinta text-blanco sm:max-w-xl ${className}`}
+    >
+      <div className="p-5 sm:p-8">
+        <p className="sr-only">{site.process.agency}:</p>
+        <h3 className="text-3xl leading-none font-extrabold tracking-tighter sm:text-5xl">
+          {title}
+        </h3>
+        <p className="mt-3 text-lg leading-relaxed sm:mt-4 sm:text-xl sm:leading-relaxed">{text}</p>
+      </div>
+      {children}
+    </div>
   );
 }
 
 function Process() {
-  const { title, steps } = site.process;
-  const pictures: { background: string; screen: ReactNode }[] = [
-    { background: "bg-blanco", screen: <DraftScreen stage="sketch" /> },
-    { background: "bg-cielo", screen: <DraftScreen stage="prototype" /> },
-    { background: "bg-azul", screen: <RatingScreen /> },
-  ];
+  const { title, hello, talk, sketch, prototype, change, build } = site.process;
 
   return (
     <section
       id="como-trabajamos"
       aria-labelledby="como-trabajamos-titulo"
-      className="scroll-mt-0 bg-fondo py-20 sm:py-32"
+      className="scroll-mt-0 bg-cielo py-20 sm:py-32"
     >
       <div className="container-page">
-        <h2 id="como-trabajamos-titulo" className={sectionTitle}>
+        <h2 id="como-trabajamos-titulo" className={`${sectionTitle} max-w-3xl`}>
           {title}
         </h2>
-        <ol className="mt-10 grid gap-14 sm:mt-16 lg:grid-cols-3 lg:gap-6">
-          {steps.map((step, index) => (
-            <li
-              key={step.number}
-              className="grid content-start gap-6 md:max-lg:grid-cols-2 md:max-lg:items-center md:max-lg:gap-10"
-            >
-              <div
-                className={`flex h-[400px] justify-center overflow-hidden rounded-2xl pt-10 ${pictures[index]?.background}`}
-              >
-                <div className="reveal">{pictures[index]?.screen}</div>
+        <div className="mt-12 flex flex-col gap-5 sm:mt-20 sm:gap-7">
+          <ClientMessage>
+            <p>{hello}</p>
+          </ClientMessage>
+          <AgencyMessage {...talk} />
+          <ClientMessage>
+            <div className="-mt-1 mb-4 h-60 overflow-hidden sm:h-80">
+              <div className="flex origin-top scale-90 justify-center pt-1 sm:scale-100">
+                <DraftScreen stage="sketch" />
               </div>
-              <div>
-                <h3 className="flex items-baseline gap-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
-                  <span className="font-mono text-lg font-bold tracking-normal text-azul">
-                    {step.number}
-                  </span>
-                  {step.title}
-                </h3>
-                <p className="mt-2 max-w-md text-lg leading-relaxed">{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+            </div>
+            <p>{sketch}</p>
+          </ClientMessage>
+          <AgencyMessage {...prototype} className="xl:-mt-72">
+            <div className="flex h-72 justify-center overflow-hidden bg-blanco pt-8 sm:h-96">
+              <DraftScreen stage="prototype" />
+            </div>
+          </AgencyMessage>
+          <ClientMessage className="xl:-mt-28">
+            <p>{change}</p>
+          </ClientMessage>
+          <AgencyMessage {...build}>
+            <div className="flex h-80 justify-center overflow-hidden bg-azul pt-8 sm:h-[27rem]">
+              <RatingScreen />
+            </div>
+          </AgencyMessage>
+        </div>
       </div>
     </section>
   );
 }
 
 function Publishing() {
-  const { title, lead, points, demo } = site.publishing;
+  const { title, lead, tasks, us, yours, you, demo } = site.publishing;
+  const row =
+    "flex items-baseline justify-between gap-4 py-3.5 text-xl leading-tight sm:py-5 sm:text-3xl";
 
   return (
     <section aria-labelledby="publicacion" className="overflow-clip bg-rojo text-blanco">
-      <div className="container-page grid gap-12 pt-20 sm:pt-28 lg:grid-cols-[1fr_auto] lg:gap-14">
-        <div className="lg:pb-28">
-          <h2 id="publicacion" className={sectionTitle}>
-            {title}
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed sm:text-xl">{lead}</p>
-          <ul className="mt-9">
-            {points.map((point) => (
-              <li key={point} className="border-t-2 border-blanco py-4 text-lg leading-snug">
-                {point}
+      <div className="container-page pt-20 sm:pt-32">
+        <h2 id="publicacion" className={sectionTitle}>
+          {title}
+        </h2>
+        <p className="mt-6 max-w-2xl text-xl leading-snug sm:text-3xl sm:leading-snug">{lead}</p>
+        <div className="mt-12 grid gap-14 sm:mt-20 lg:grid-cols-[1fr_auto] lg:gap-16">
+          <ul className="lg:pb-28">
+            {tasks.map((task) => (
+              <li key={task} className={`${row} border-t-2 border-blanco`}>
+                {task} <span className="font-extrabold">{us}</span>
+              </li>
+            ))}
+            <li className={`${row} border-t-2 border-blanco`}>
+              {yours}
+              <span className="pencil-box -my-1 rounded-full px-5 py-1 font-extrabold">{you}</span>
+            </li>
+          </ul>
+          <ul className="flex justify-between gap-4 self-end sm:justify-center sm:gap-6">
+            {(["appStore", "googlePlay"] as const).map((store) => (
+              <li key={store}>
+                <p className="mb-3 font-extrabold sm:text-xl">{demo[store].name}</p>
+                <div className="h-[270px] w-[152px] sm:h-[480px] sm:w-[262px]">
+                  <div className="origin-top-left scale-[0.58] sm:scale-100">
+                    <StoreScreen store={store} />
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
         </div>
-        <ul className="flex justify-between gap-4 self-end sm:justify-center sm:gap-6">
-          {(["appStore", "googlePlay"] as const).map((store) => (
-            <li key={store}>
-              <p className="mb-3 font-extrabold sm:text-xl">{demo[store].name}</p>
-              <div className="h-[270px] w-[152px] sm:h-[480px] sm:w-[262px]">
-                <div className="origin-top-left scale-[0.58] sm:scale-100">
-                  <StoreScreen store={store} />
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
@@ -323,14 +340,13 @@ function Contact() {
 export default function Home() {
   return (
     <>
+      <PencilFilter />
       <Header />
       <main>
         <Hero />
         <Works />
-        <Services />
         <Process />
         <Publishing />
-        <Experience />
         <LeadForm whatsappNumber={whatsappNumber} />
         <Contact />
       </main>

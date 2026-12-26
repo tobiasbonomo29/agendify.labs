@@ -11,59 +11,39 @@ export const site = {
 
   header: { cta: "Contanos tu idea" },
 
+  /** El inicio se ve dos veces: dibujado a lápiz y terminado. La barra pasa de uno a otro. */
   hero: {
-    title: "Tu idea, hecha app.",
-    lead: "¿Tenés una idea para una app y no sabés a quién contratar ni cómo subirla? La diseñamos, la programamos y la publicamos por vos en App Store y Google Play.",
+    titleIdea: "Tu idea,",
+    titleApp: "hecha app.",
+    lead: "¿No sabés a quién contratar ni cómo subirla? La diseñamos, la programamos y la publicamos por vos en App Store y Google Play.",
     primaryCta: "Contanos tu idea",
     secondaryCta: "Cómo trabajamos",
-  },
-
-  showcase: {
-    title: "Fútbol entre amigos",
-    label: "tu idea, en pantallas",
-    captions: {
-      map: "Canchas cerca",
-      payment: "Pago dividido",
-      chat: "Chat",
-      rating: "Figura del partido",
-    },
+    slider: "Pasar del dibujo a la app terminada",
+    hint: "Mové la barra",
   },
 
   /** Contenido de ejemplo dentro de los celulares ilustrados. */
   demo: {
-    map: { title: "Cancha Don Tito", detail: "Jueves 21 h, a 8 cuadras" },
-    payment: {
-      title: "Tu parte",
-      total: "$ 6.000",
-      lines: [
-        { concept: "Cancha, 1 hora", amount: "$ 60.000" },
-        { concept: "Jugadores", amount: "10" },
-      ],
-      cta: "Pagar",
-    },
-    chat: {
-      title: "Los del jueves",
-      messages: [
-        { mine: false, text: "Falta uno para hoy" },
-        { mine: true, text: "Voy yo" },
-        { mine: false, text: "Traé pelota, la otra quedó en el techo." },
-      ],
-    },
     rating: { title: "¿Quién fue la figura?", players: [7, 4, 10, 9, 1], chosen: 10, cta: "Votar" },
   },
 
-  /** Formulario de contacto. Las opciones se guardan tal cual en la planilla. */
+  /** El formulario es una frase para completar. Las opciones se guardan tal cual en la planilla. */
   lead: {
     title: "Contanos tu idea",
-    lead: "Dejanos tus datos y te escribimos por WhatsApp.",
+    hello: "Hola, soy",
     name: "Tu nombre",
+    namePlaceholder: "tu nombre",
+    stage: "En qué etapa estás",
+    stagePlaceholder: "Elegí tu etapa",
+    stages: ["Solo tengo la idea", "Ya tengo un negocio", "Ya tengo el diseño"],
+    start: "Para arrancar:",
+    timing: "Cuándo querés arrancar",
+    timingPlaceholder: "Elegí cuándo",
+    timings: ["Cuanto antes", "En unos meses", "Estoy averiguando"],
+    write: "Escribanme al",
     phone: "Tu WhatsApp",
     phonePlaceholder: "11 1234 5678",
     phoneError: "Escribilo con código de área, por ejemplo 11 1234 5678.",
-    stage: "¿En qué etapa estás?",
-    stages: ["Solo tengo la idea", "Ya tengo un negocio", "Ya tengo el diseño"],
-    timing: "¿Cuándo querés arrancar?",
-    timings: ["Cuanto antes", "En unos meses", "Estoy averiguando"],
     idea: "¿Cuál es tu idea?",
     ideaHint: "Opcional. Con una o dos frases alcanza.",
     submit: "Quiero que me escriban",
@@ -107,6 +87,10 @@ export const site = {
   /** Apps reales. `link` es opcional. */
   works: {
     title: "Apps en las que trabajamos",
+    numbers: [
+      { value: "25+", label: "proyectos completados" },
+      { value: "40+", label: "clientes con Agendify Design" },
+    ],
     items: [
       {
         id: "psicologa",
@@ -132,40 +116,20 @@ export const site = {
     ],
   },
 
-  experience: {
-    label: "Experiencia",
-    facts: [
-      { value: "25+", label: "proyectos completados" },
-      { value: "40+", label: "clientes con Agendify Design" },
-    ],
-  },
-
-  services: {
-    title: "Qué hacemos",
-    items: [
-      {
-        title: "Diseño",
-        text: "Pantallas claras, para que cualquiera use tu app sin ayuda.",
-      },
-      {
-        title: "Desarrollo",
-        text: "Programamos tu app para que funcione en iPhone y en Android.",
-      },
-      {
-        title: "Publicación",
-        text: "La subimos por vos a App Store y Google Play.",
-      },
-    ],
-  },
-
+  /** Lista de tareas para publicar. La última queda para el cliente. */
   publishing: {
-    title: "La publicamos nosotros, en iPhone y en Android.",
-    lead: "Subir una app tiene sus vueltas. De esa parte nos ocupamos nosotros.",
-    points: [
-      "Preparamos la ficha, los textos y las capturas de cada tienda.",
-      "La subimos a App Store y a Google Play.",
-      "Si la tienda pide cambios para aprobarla, los resolvemos.",
+    title: "¿Y cómo la subo?",
+    lead: "No la subís vos. Publicarla en iPhone y en Android es parte del trabajo.",
+    us: "nosotros",
+    you: "vos",
+    tasks: [
+      "La ficha y los textos",
+      "Las capturas",
+      "Subirla a App Store",
+      "Subirla a Google Play",
+      "Los cambios que pida la tienda",
     ],
+    yours: "La idea",
     demo: {
       app: "Fútbol entre amigos",
       tagline: "Armá el partido en un minuto",
@@ -174,30 +138,31 @@ export const site = {
     },
   },
 
+  /** El proceso contado como una charla. Los mensajes son un ejemplo. */
   process: {
-    title: "Cómo trabajamos",
-    steps: [
-      {
-        number: "01",
-        title: "Charlamos",
-        text: "Nos contás la idea con tus palabras. No hace falta saber de tecnología.",
-      },
-      {
-        number: "02",
-        title: "La ves antes",
-        text: "Armamos un prototipo para probarla y ajustar antes de programar.",
-      },
-      {
-        number: "03",
-        title: "La construimos",
-        text: "Avanzamos por etapas, con entregas que podés usar y comentar.",
-      },
-    ],
+    title: "Empieza con un mensaje.",
+    client: "Vos",
+    agency: "Nosotros",
+    hello: "Tengo una idea para una app, pero no sé nada de tecnología.",
+    talk: {
+      title: "Charlamos",
+      text: "Contanos la idea con tus palabras. No hace falta saber de tecnología.",
+    },
+    sketch: "Algo así, para los partidos de los jueves.",
+    prototype: {
+      title: "La ves antes",
+      text: "Diseñamos un prototipo para que la pruebes y la ajustemos antes de programar.",
+    },
+    change: "¿El botón puede ser más grande?",
+    build: {
+      title: "La construimos",
+      text: "La programamos por etapas, para iPhone y Android, con entregas que podés usar y comentar.",
+    },
   },
 
   contact: {
-    title: "¿Tenés una idea para una app?",
-    text: "Escribinos y la pensamos juntos.",
+    title: "¿Preferís escribirnos ya?",
+    text: "Mandanos un mensaje y la pensamos juntos.",
     cta: "Escribir por WhatsApp",
     email: "agendifylabs@gmail.com",
     credit: "Hecho por Tobías Bonomo en Buenos Aires",

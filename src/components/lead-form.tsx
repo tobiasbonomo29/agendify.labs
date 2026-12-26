@@ -10,9 +10,6 @@ import { buildWhatsappUrl } from "@/lib/whatsapp";
 
 const { lead: copy } = site;
 
-const label = "mb-2 block font-extrabold";
-const field = "h-13 w-full rounded-xl bg-fondo px-4 text-lg";
-
 type Status = "idle" | "sending" | "error" | "phone";
 type Result = { saved: boolean; name: string };
 
@@ -58,117 +55,137 @@ export function LeadForm({ whatsappNumber }: { whatsappNumber: string }) {
       ref={section}
       id="contanos"
       aria-labelledby="contanos-titulo"
-      className="scroll-mt-0 bg-cielo py-20 sm:py-28"
+      className="scroll-mt-0 bg-blanco py-20 sm:py-32"
     >
-      <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+      <div className="container-page">
         <div role="status">
           <h2
             id="contanos-titulo"
-            className="text-[2.5rem] leading-[1.05] font-extrabold tracking-tighter text-balance sm:text-6xl"
+            className={
+              result
+                ? "text-[clamp(2.75rem,8vw,6rem)] leading-[0.95] font-extrabold tracking-tighter text-balance"
+                : "text-xl font-extrabold tracking-tight text-azul sm:text-2xl"
+            }
           >
             {!result ? copy.title : result.saved ? copy.doneTitle : copy.notSavedTitle}
           </h2>
-          <p className="mt-4 text-lg leading-relaxed sm:text-xl">
-            {!result ? copy.lead : result.saved ? copy.saved : copy.notSaved}
-          </p>
+          {result && (
+            <p className="mt-5 max-w-2xl text-xl leading-relaxed">
+              {result.saved ? copy.saved : copy.notSaved}
+            </p>
+          )}
         </div>
 
         {result ? (
           <WhatsappLink
             href={buildWhatsappUrl(whatsappNumber, `${copy.message} ${result.name}.`)}
             origin="formulario"
-            className="button min-h-16 gap-3 self-center bg-rojo text-lg text-blanco hover:bg-tinta"
+            className="button mt-10 min-h-16 gap-3 bg-rojo text-lg text-blanco hover:bg-tinta"
           >
             <WhatsappIcon className="size-6 shrink-0" />
             {copy.whatsapp}
           </WhatsappLink>
         ) : (
-          <form onSubmit={submit} className="space-y-6 rounded-2xl bg-blanco p-6 sm:p-10">
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <label htmlFor="lead-name" className={label}>
-                  {copy.name}
-                </label>
-                <input
-                  id="lead-name"
-                  name="name"
-                  autoComplete="name"
-                  required
-                  minLength={2}
-                  maxLength={60}
-                  className={field}
-                />
-              </div>
-              <div>
-                <label htmlFor="lead-phone" className={label}>
-                  {copy.phone}
-                </label>
-                <input
-                  id="lead-phone"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  required
-                  maxLength={30}
-                  placeholder={copy.phonePlaceholder}
-                  aria-invalid={status === "phone"}
-                  aria-describedby={status === "phone" ? "lead-phone-error" : undefined}
-                  onChange={() => status === "phone" && setStatus("idle")}
-                  className={`${field} placeholder:text-tinta/65`}
-                />
-                {status === "phone" && (
-                  <p
-                    id="lead-phone-error"
-                    role="alert"
-                    className="mt-2 text-sm font-extrabold text-rojo"
-                  >
-                    {copy.phoneError}
-                  </p>
-                )}
-              </div>
-            </div>
-            <Options name="stage" title={copy.stage} options={copy.stages} />
-            <Options name="timing" title={copy.timing} options={copy.timings} />
-            <div>
-              <label htmlFor="lead-idea" className="block font-extrabold">
-                {copy.idea}
-              </label>
-              <p id="lead-idea-hint" className="mt-1 mb-2 text-sm">
-                {copy.ideaHint}
-              </p>
-              <textarea
-                id="lead-idea"
-                name="idea"
-                rows={3}
-                maxLength={MAX_IDEA_LENGTH}
-                aria-describedby="lead-idea-hint"
-                className="block w-full rounded-xl bg-fondo px-4 py-3 text-lg"
+          <form onSubmit={submit} className="mt-5">
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-3 text-[clamp(1.75rem,5.6vw,4.25rem)] leading-tight font-extrabold tracking-tighter sm:gap-x-5 sm:gap-y-5">
+              <span aria-hidden="true">{copy.hello}</span>
+              <input
+                name="name"
+                id="lead-name"
+                aria-label={copy.name}
+                placeholder={copy.namePlaceholder}
+                autoComplete="name"
+                required
+                minLength={2}
+                maxLength={60}
+                className="blank w-full sm:w-auto sm:min-w-0 sm:flex-1"
+              />
+              <Choice
+                name="stage"
+                label={copy.stage}
+                placeholder={copy.stagePlaceholder}
+                options={copy.stages}
+                className="w-full"
+              />
+              <span aria-hidden="true">{copy.start}</span>
+              <Choice
+                name="timing"
+                label={copy.timing}
+                placeholder={copy.timingPlaceholder}
+                options={copy.timings}
+                className="w-full lg:w-auto lg:flex-1"
+              />
+              <span aria-hidden="true">{copy.write}</span>
+              <input
+                name="phone"
+                id="lead-phone"
+                type="tel"
+                aria-label={copy.phone}
+                placeholder={copy.phonePlaceholder}
+                autoComplete="tel"
+                required
+                maxLength={30}
+                aria-invalid={status === "phone"}
+                aria-describedby={status === "phone" ? "lead-phone-error" : undefined}
+                onChange={() => status === "phone" && setStatus("idle")}
+                className="blank w-full sm:w-auto sm:min-w-0 sm:flex-1"
               />
             </div>
-            <div className="absolute -left-[9999px]" aria-hidden="true">
-              <label>
-                Website
-                <input name="website" tabIndex={-1} autoComplete="off" />
-              </label>
-            </div>
-            <button
-              type="submit"
-              aria-disabled={status === "sending"}
-              className="button min-h-16 w-full cursor-pointer bg-rojo text-lg text-blanco hover:bg-tinta aria-disabled:cursor-wait aria-disabled:bg-tinta"
-            >
-              {status === "sending" ? copy.sending : copy.submit}
-            </button>
-            {status === "error" && (
-              <p role="alert" className="font-extrabold">
-                {copy.error}
+            {status === "phone" && (
+              <p
+                id="lead-phone-error"
+                role="alert"
+                className="mt-4 text-lg font-extrabold text-rojo"
+              >
+                {copy.phoneError}
               </p>
             )}
-            <p className="text-sm leading-relaxed">
-              {copy.consent}{" "}
-              <a href="/privacidad" className="underline underline-offset-2">
-                {copy.privacyLink}
-              </a>
-            </p>
+            <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-2 lg:items-end lg:gap-16">
+              <div>
+                <label htmlFor="lead-idea" className="text-xl font-extrabold tracking-tight">
+                  {copy.idea}
+                </label>
+                <p id="lead-idea-hint" className="mt-1 mb-3">
+                  {copy.ideaHint}
+                </p>
+                <div className="pencil-box rounded-2xl">
+                  <textarea
+                    id="lead-idea"
+                    name="idea"
+                    rows={4}
+                    maxLength={MAX_IDEA_LENGTH}
+                    aria-describedby="lead-idea-hint"
+                    className="relative block w-full resize-none rounded-2xl bg-transparent p-5 text-lg"
+                  />
+                </div>
+              </div>
+              <div>
+                <div className="absolute -left-[9999px]" aria-hidden="true">
+                  <label>
+                    Website
+                    <input name="website" tabIndex={-1} autoComplete="off" />
+                  </label>
+                </div>
+                <button
+                  type="submit"
+                  aria-disabled={status === "sending"}
+                  className="button min-h-20 w-full cursor-pointer bg-rojo text-xl text-blanco hover:bg-tinta aria-disabled:cursor-wait aria-disabled:bg-tinta sm:text-2xl"
+                >
+                  {status === "sending" ? copy.sending : copy.submit}
+                </button>
+                {status === "error" && (
+                  <p role="alert" className="mt-4 font-extrabold">
+                    {copy.error}
+                  </p>
+                )}
+                <p className="mt-4 text-sm leading-relaxed">
+                  {copy.consent}{" "}
+                  <a href="/privacidad" className="underline underline-offset-2">
+                    {copy.privacyLink}
+                  </a>
+                </p>
+              </div>
+            </div>
           </form>
         )}
       </div>
@@ -176,28 +193,31 @@ export function LeadForm({ whatsappNumber }: { whatsappNumber: string }) {
   );
 }
 
-function Options({
-  name,
-  title,
-  options,
-}: {
+type ChoiceProps = {
   name: string;
-  title: string;
+  label: string;
+  placeholder: string;
   options: readonly string[];
-}) {
+  className: string;
+};
+
+/** Lista nativa del navegador, con aspecto de renglón para completar. */
+function Choice({ name, label, placeholder, options, className }: ChoiceProps) {
   return (
-    <fieldset>
-      <legend className={label}>{title}</legend>
-      <div className="flex flex-wrap gap-2.5">
-        {options.map((option) => (
-          <label key={option} className="relative">
-            <input type="radio" name={name} value={option} required className="peer sr-only" />
-            <span className="flex min-h-12 cursor-pointer items-center rounded-xl bg-fondo px-4 transition-colors peer-checked:bg-tinta peer-checked:font-extrabold peer-checked:text-blanco peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-azul hover:bg-cielo">
-              {option}
-            </span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <select
+      name={name}
+      id={`lead-${name}`}
+      aria-label={label}
+      required
+      defaultValue=""
+      className={`blank cursor-pointer ${className}`}
+    >
+      <option value="" disabled>
+        {placeholder}
+      </option>
+      {options.map((option) => (
+        <option key={option}>{option}</option>
+      ))}
+    </select>
   );
 }

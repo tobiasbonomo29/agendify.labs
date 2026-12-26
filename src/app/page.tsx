@@ -114,7 +114,7 @@ function Builder() {
           {title}
         </h2>
         <p className="mt-4 text-lg sm:text-xl">{lead}</p>
-        <AppBuilder whatsappNumber={whatsappNumber} aiEnabled={Boolean(process.env.GROQ_API_KEY)} />
+        <AppBuilder whatsappNumber={whatsappNumber} />
       </div>
     </section>
   );
@@ -372,7 +372,12 @@ export default function Home() {
       </main>
       <footer className="bg-tinta text-cielo">
         <div className="container-page">
-          <p className="border-t border-cielo/30 py-7">{site.contact.credit}</p>
+          <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-cielo/30 py-7">
+            <p>{site.contact.credit}</p>
+            <a href="/privacidad" className="underline underline-offset-4">
+              {site.privacy.title}
+            </a>
+          </div>
         </div>
       </footer>
     </>

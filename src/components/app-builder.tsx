@@ -1,83 +1,32 @@
 "use client";
 
-import { track } from "@vercel/analytics";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { LeadPanel } from "@/components/lead-panel";
 import { Phone } from "@/components/phone";
-import { PlanPanel } from "@/components/plan-panel";
-import { WhatsappIcon } from "@/components/whatsapp-icon";
-import { WhatsappLink } from "@/components/whatsapp-link";
 import { site } from "@/content/site";
-import { MAX_IDEA_LENGTH, type AppIdea, type FeatureId } from "@/lib/idea";
-import type { AppPlan } from "@/lib/plan";
-import { buildWhatsappUrl } from "@/lib/whatsapp";
+import {
+  MAX_NAME_LENGTH,
+  type AppColor,
+  type AppConfig,
+  type AppType,
+  type FeatureId,
+} from "@/lib/app-config";
 
 const { builder } = site;
-
-type AppType = (typeof builder.types)[number];
-type Color = (typeof builder.colors)[number];
-/** Textos a medida que escribe la IA; reemplazan los de ejemplo de cada tipo. */
-type Custom = Pick<AppIdea, "notice" | "rows"> & { idea: string };
-type Status = "idle" | "loading" | "done" | "error";
 
 const legend = "mb-3 text-xl font-extrabold tracking-tight";
 const chip =
   "flex min-h-12 cursor-pointer items-center rounded-xl bg-blanco px-4 transition-colors hover:bg-fondo peer-checked:bg-tinta peer-checked:font-extrabold peer-checked:text-blanco peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-azul";
 
-function buildMessage(
-  idea: string | undefined,
-  name: string,
-  type: AppType,
-  features: FeatureId[],
-  color: Color,
-  plan?: AppPlan | null,
-): string {
-  const { message } = builder;
-  const chosen = builder.features.filter((f) => features.includes(f.id)).map((f) => f.name);
-
-  return [
-    message.intro,
-    idea && `${message.idea}: ${idea}`,
-    name && `${message.name}: ${name}`,
-    `${message.type}: ${type.name}`,
-    chosen.length > 0 && `${message.features}: ${chosen.join(", ")}`,
-    `${message.color}: ${color.name}`,
-    plan && `\n${message.first}:\n${plan.first.map((item) => `- ${item}`).join("\n")}`,
-    plan && `\n${message.later}:\n${plan.later.map((item) => `- ${item}`).join("\n")}`,
-  ]
-    .filter(Boolean)
-    .join("\n");
-}
-
-type Props = { whatsappNumber: string; aiEnabled: boolean };
-
-export function AppBuilder({ whatsappNumber, aiEnabled }: Props) {
+export function AppBuilder({ whatsappNumber }: { whatsappNumber: string }) {
   const [name, setName] = useState("");
   const [type, setType] = useState<AppType>(builder.types[0]);
   const [features, setFeatures] = useState<FeatureId[]>(["notices", "calendar"]);
-  const [color, setColor] = useState<Color>(builder.colors[0]);
-  const [custom, setCustom] = useState<Custom | null>(null);
-  // El plan vale para la app que se ve: si cambia el tipo o las funciones, se descarta.
-  const [plan, setPlan] = useState<AppPlan | null>(null);
+  const [color, setColor] = useState<AppColor>(builder.colors[0]);
+  const app: AppConfig = { name: name.trim(), type, features, color };
 
-  const applyIdea = (idea: string, app: AppIdea) => {
-    setName(app.name);
-    setType(builder.types.find((t) => t.name === app.type) ?? builder.types[0]);
-    setFeatures(app.features);
-    setColor(builder.colors.find((c) => c.name === app.color) ?? builder.colors[0]);
-    setPlan(null);
-    setCustom({ idea, notice: app.notice, rows: app.rows });
-  };
-
-  const toggle = (id: FeatureId) => {
-    setPlan(null);
+  const toggle = (id: FeatureId) =>
     setFeatures((now) => (now.includes(id) ? now.filter((f) => f !== id) : [...now, id]));
-  };
-
-  const whatsappHref = (withPlan: AppPlan | null) =>
-    buildWhatsappUrl(
-      whatsappNumber,
-      buildMessage(custom?.idea, name.trim(), type, features, color, withPlan),
-    );
 
   return (
     <>
@@ -86,20 +35,12 @@ export function AppBuilder({ whatsappNumber, aiEnabled }: Props) {
         <div className="z-[5] flex h-[316px] justify-center bg-cielo py-4 tall:sticky tall:top-18 lg:order-2 lg:h-auto lg:w-[340px] lg:py-0 lg:tall:top-24">
           <div className="h-[284px] w-[131px] lg:h-auto lg:w-auto">
             <div className="origin-top-left scale-50 lg:scale-100">
-              <Preview
-                name={name.trim()}
-                notice={custom?.notice ?? type.notice}
-                rows={custom?.rows ?? type.rows.map(([item, detail]) => ({ item, detail }))}
-                features={features}
-                color={color}
-              />
+              <Preview {...app} />
             </div>
           </div>
         </div>
 
         <div className="mt-6 space-y-9 lg:mt-0">
-          {aiEnabled && <IdeaForm onReady={applyIdea} />}
-
           <div>
             <label htmlFor="app-name" className={`block ${legend}`}>
               {builder.nameLabel}
@@ -109,7 +50,7 @@ export function AppBuilder({ whatsappNumber, aiEnabled }: Props) {
               type="text"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              maxLength={18}
+              maxLength={MAX_NAME_LENGTH}
               autoComplete="off"
               placeholder={builder.namePlaceholder}
               className="h-14 w-full max-w-md rounded-xl bg-blanco px-4 text-lg max-lg:scroll-mt-84 placeholder:text-tinta/65"
@@ -124,11 +65,7 @@ export function AppBuilder({ whatsappNumber, aiEnabled }: Props) {
                   name="app-type"
                   className="peer sr-only max-lg:scroll-mt-84"
                   checked={type.name === option.name}
-                  onChange={() => {
-                    setType(option);
-                    setCustom(null);
-                    setPlan(null);
-                  }}
+                  onChange={() => setType(option)}
                 />
                 <span className={chip}>{option.name}</span>
               </label>
@@ -168,90 +105,17 @@ export function AppBuilder({ whatsappNumber, aiEnabled }: Props) {
             ))}
           </Choices>
 
-          <WhatsappLink
-            href={whatsappHref(null)}
-            origin="armador"
-            className="button min-h-16 gap-3 bg-rojo text-lg text-blanco hover:bg-tinta max-sm:w-full max-sm:px-3 max-sm:text-base"
+          <a
+            href="#llevatela"
+            className="button min-h-16 bg-rojo text-lg text-blanco hover:bg-tinta max-sm:w-full"
           >
-            <WhatsappIcon className="size-6 shrink-0" />
             {builder.cta}
-          </WhatsappLink>
+          </a>
         </div>
       </div>
 
-      {aiEnabled && (
-        <PlanPanel
-          sketch={{ idea: custom?.idea, name: name.trim(), type: type.name, features }}
-          plan={plan}
-          onPlan={setPlan}
-          whatsappHref={whatsappHref(plan)}
-        />
-      )}
+      <LeadPanel app={app} whatsappNumber={whatsappNumber} />
     </>
-  );
-}
-
-function IdeaForm({ onReady }: { onReady: (idea: string, app: AppIdea) => void }) {
-  const [idea, setIdea] = useState("");
-  const [status, setStatus] = useState<Status>("idle");
-  const { ai } = builder;
-
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    if (status === "loading") return;
-    setStatus("loading");
-
-    let result: Status = "error";
-    try {
-      const response = await fetch("/api/idea", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idea: idea.trim() }),
-      });
-      if (response.ok) {
-        onReady(idea.trim(), (await response.json()) as AppIdea);
-        result = "done";
-      }
-    } catch {
-      // Sin conexión: se muestra el mismo aviso que cuando la IA no responde.
-    }
-    setStatus(result);
-    track("ai_build", { result });
-  }
-
-  return (
-    <form onSubmit={submit} className="border-b-2 border-tinta pb-9">
-      <label htmlFor="app-idea" className={`block ${legend}`}>
-        {ai.label}
-      </label>
-      <textarea
-        id="app-idea"
-        value={idea}
-        onChange={(event) => setIdea(event.target.value)}
-        required
-        minLength={5}
-        maxLength={MAX_IDEA_LENGTH}
-        rows={3}
-        placeholder={ai.placeholder}
-        aria-describedby="app-idea-note"
-        className="block w-full resize-none rounded-xl bg-blanco p-4 text-lg leading-snug max-lg:scroll-mt-84 placeholder:text-tinta/65"
-      />
-      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <button
-          type="submit"
-          aria-disabled={status === "loading"}
-          className="button cursor-pointer bg-azul text-blanco hover:bg-tinta aria-disabled:cursor-wait aria-disabled:bg-tinta max-sm:w-full"
-        >
-          {status === "loading" ? ai.loading : ai.cta}
-        </button>
-        <p id="app-idea-note" className="text-sm">
-          {ai.note}
-        </p>
-      </div>
-      <p role="status" className="mt-3 font-extrabold empty:hidden">
-        {status === "done" ? ai.done : status === "error" ? ai.error : ""}
-      </p>
-    </form>
   );
 }
 
@@ -264,15 +128,7 @@ function Choices({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-type PreviewProps = {
-  name: string;
-  notice: string;
-  rows: AppIdea["rows"];
-  features: FeatureId[];
-  color: Color;
-};
-
-function Preview({ name, notice, rows, features, color }: PreviewProps) {
+function Preview({ name, type, features, color }: AppConfig) {
   const has = (id: FeatureId) => features.includes(id);
   const background = { backgroundColor: color.hex };
 
@@ -292,12 +148,12 @@ function Preview({ name, notice, rows, features, color }: PreviewProps) {
           {has("notices") && (
             <p className="pop flex items-center gap-2.5 rounded-xl bg-fondo px-3 py-2.5 text-[0.8125rem]">
               <span className="size-2 shrink-0 rounded-full" style={background} />
-              {notice}
+              {type.notice}
             </p>
           )}
 
           <div className="px-2">
-            {rows.map(({ item, detail }) => (
+            {type.rows.map(([item, detail]) => (
               <p
                 key={item}
                 className="flex justify-between gap-2 border-b border-tinta/15 py-2.5 last:border-0"

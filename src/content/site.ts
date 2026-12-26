@@ -55,37 +55,16 @@ export const site = {
   /** Armador interactivo: el visitante ve su app en vivo y la manda por WhatsApp. */
   builder: {
     title: "Armá tu app",
-    lead: "Elegí, mirá cómo queda y mandánosla. Tarda menos de un minuto.",
-    ai: {
-      label: "Contá tu idea en una frase",
-      placeholder: "Una app para que los vecinos de mi edificio reserven la parrilla",
-      note: "La arma una IA. No pongas datos personales.",
-      cta: "Armarla con IA",
-      loading: "Armando tu app…",
-      done: "Listo. Cambiá lo que quieras y mandánosla.",
-      error: "Ahora no pudimos armarla con IA. Elegí las opciones de abajo y la ves igual.",
-    },
-    plan: {
-      title: "¿Por dónde empezar?",
-      lead: "La IA mira la app que armaste y separa lo esencial de lo que puede esperar.",
-      cta: "Ver mi plan",
-      again: "Hacer otro plan",
-      loading: "Pensando tu plan…",
-      error: "Ahora no pudimos armar el plan. Mandanos tu app por WhatsApp y lo vemos juntos.",
-      first: "En la primera versión",
-      later: "Para más adelante",
-      questions: "Para ir pensando",
-      send: "Mandar plan por WhatsApp",
-      note: "Lo escribe una IA. Es un punto de partida: lo ajustamos charlando.",
-    },
+    lead: "Elegí, mirá cómo queda y llevátela en el celular. Tarda menos de un minuto.",
     nameLabel: "¿Cómo se llama?",
     namePlaceholder: "Mi app",
     typeLabel: "¿De qué es?",
     featuresLabel: "¿Qué tiene que hacer?",
     colorLabel: "¿De qué color?",
-    cta: "Mandar mi app por WhatsApp",
+    cta: "Llevármela en el celular",
     types: [
       {
+        id: "turnos",
         name: "Turnos",
         notice: "Mañana a las 10 tenés turno",
         rows: [
@@ -94,6 +73,7 @@ export const site = {
         ],
       },
       {
+        id: "tienda",
         name: "Tienda",
         notice: "Tu pedido está en camino",
         rows: [
@@ -102,6 +82,7 @@ export const site = {
         ],
       },
       {
+        id: "comidas",
         name: "Comidas",
         notice: "Tu comida llega en 10 min",
         rows: [
@@ -110,6 +91,7 @@ export const site = {
         ],
       },
       {
+        id: "clases",
         name: "Clases",
         notice: "Tu clase empieza en 1 hora",
         rows: [
@@ -118,6 +100,7 @@ export const site = {
         ],
       },
       {
+        id: "comunidad",
         name: "Comunidad",
         notice: "Faltan 2 para el partido",
         rows: [
@@ -126,6 +109,7 @@ export const site = {
         ],
       },
       {
+        id: "otra",
         name: "Otra cosa",
         notice: "Tenés una novedad",
         rows: [
@@ -143,24 +127,109 @@ export const site = {
       { id: "chat", name: "Chat" },
     ],
     colors: [
-      { name: "Azul", hex: "#0B66D8" },
-      { name: "Rojo", hex: "#D62839" },
-      { name: "Verde", hex: "#0F7B4F" },
-      { name: "Violeta", hex: "#6D28D9" },
-      { name: "Naranja", hex: "#C2410C" },
-      { name: "Negro", hex: "#0B0B0F" },
+      { id: "azul", name: "Azul", hex: "#0B66D8" },
+      { id: "rojo", name: "Rojo", hex: "#D62839" },
+      { id: "verde", name: "Verde", hex: "#0F7B4F" },
+      { id: "violeta", name: "Violeta", hex: "#6D28D9" },
+      { id: "naranja", name: "Naranja", hex: "#C2410C" },
+      { id: "negro", name: "Negro", hex: "#0B0B0F" },
     ],
     preview: { days: ["L", "M", "M", "J", "V"], pay: "Pagar" },
     message: {
       intro: "Hola! Armé mi app en la web de Agendify Labs.",
-      idea: "La idea",
       name: "Nombre",
       type: "Es de",
       features: "Tiene que tener",
-      color: "Color",
-      first: "Primera versión",
-      later: "Para más adelante",
+      me: "Soy",
+      demo: "Mi demo",
     },
+  },
+
+  /** Formulario para recibir la demo. Las opciones se guardan tal cual en la planilla. */
+  lead: {
+    title: "Llevate tu app en el celular",
+    lead: "Te damos un link para abrirla, tocarla y mostrársela a quien quieras. Es una demo gratis, sin compromiso.",
+    name: "Tu nombre",
+    phone: "Tu WhatsApp",
+    phonePlaceholder: "11 1234 5678",
+    phoneError: "Escribilo con código de área, por ejemplo 11 1234 5678.",
+    stage: "¿En qué etapa estás?",
+    stages: ["Solo tengo la idea", "Ya tengo un negocio", "Ya tengo el diseño"],
+    timing: "¿Cuándo querés arrancar?",
+    timings: ["Cuanto antes", "En unos meses", "Estoy averiguando"],
+    submit: "Quiero mi app",
+    sending: "Preparando tu app…",
+    error: "No pudimos enviar tus datos. Probá de nuevo en un rato o escribinos por WhatsApp.",
+    consent: "Usamos tus datos solo para contactarte por tu app.",
+    privacyLink: "Cómo los cuidamos",
+    doneTitle: "Tu app está lista",
+    doneLead:
+      "Es una demo: podés recorrerla, pero no guarda nada. Mostrásela a tu socio, a tu familia o a tus clientes.",
+    qr: "Escanealo con la cámara para abrirla en tu celular",
+    open: "Abrir mi app",
+    share: "Compartirla",
+    copied: "Link copiado",
+    whatsapp: "Hablar de mi app",
+    saved: "Ya tenemos tus datos. Te escribimos por WhatsApp para charlar tu idea.",
+    notSaved: "No nos llegaron tus datos. Tocá “Hablar de mi app” y seguimos por WhatsApp.",
+    install:
+      "Para tenerla como una app: en iPhone, Compartir y Agregar a inicio. En Android, menú y Agregar a la pantalla principal.",
+  },
+
+  /** Textos dentro de la demo que se abre en el celular. */
+  demoApp: {
+    description: "Una demo para tocar y recorrer, hecha con Agendify Labs.",
+    back: "Volver",
+    again: "Volver a empezar",
+    madeBy: "Demo de Agendify Labs",
+    makeYours: "Armá la tuya",
+    notices: ["Te damos la bienvenida", "Acá van a llegar tus novedades"],
+    calendar: {
+      day: "Elegí el día",
+      days: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
+      hour: "Elegí la hora",
+      hours: ["10 h", "11 h", "15 h", "16 h", "18 h", "20 h"],
+      cta: "Reservar",
+      done: "Reservado:",
+    },
+    map: { detail: "A 8 cuadras de donde estás" },
+    photos: "Acá van las fotos de tu app",
+    payments: {
+      method: "¿Cómo querés pagar?",
+      methods: ["Tarjeta", "QR", "Efectivo"],
+      cta: "Pagar",
+      done: "Pago de prueba listo. No se cobró nada.",
+    },
+    chat: {
+      hello: "Hola, ¿en qué te ayudamos?",
+      placeholder: "Escribí un mensaje",
+      send: "Enviar",
+      reply: "Esto es una demo: en tu app, acá respondés vos.",
+    },
+  },
+
+  privacy: {
+    title: "Tus datos",
+    sections: [
+      {
+        title: "Qué guardamos",
+        text: "Tu nombre, tu WhatsApp, en qué etapa estás, cuándo querés arrancar y la app que armaste.",
+      },
+      {
+        title: "Para qué",
+        text: "Para contactarte por tu app. No los vendemos ni los usamos para otra cosa.",
+      },
+      {
+        title: "Dónde",
+        text: "En una planilla privada de Google que administra Agendify Labs. La página está alojada en Vercel, que también mide las visitas de forma anónima.",
+      },
+      {
+        title: "Cómo verlos, corregirlos o borrarlos",
+        text: "Escribinos por WhatsApp desde el mismo número que nos dejaste y lo hacemos.",
+      },
+    ],
+    cta: "Escribir por mis datos",
+    message: "Hola! Quiero ver, corregir o borrar mis datos de la web.",
   },
 
   /** Apps reales. `link` es opcional. */

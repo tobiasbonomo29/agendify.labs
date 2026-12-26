@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 type Props = {
   href: string;
   /** Desde qué parte de la página se hizo click. */
-  origin: "contacto" | "armador" | "plan";
+  origin: "contacto" | "demo";
   className?: string;
   children: ReactNode;
 };

@@ -1,6 +1,6 @@
 # Agendify Labs
 
-Landing page de Agendify Labs. Next.js (App Router), TypeScript y Tailwind CSS. La página es estática y no usa base de datos. Lo único que corre en el servidor son `/api/idea` y `/api/plan`, que consultan a la IA del armador.
+Landing page de Agendify Labs. Next.js (App Router), TypeScript y Tailwind CSS. La página es estática y no usa base de datos. En el servidor corren solo `/api/contacto`, que guarda los contactos en una planilla de Google, y `/demo/...`, que arma la demo a partir del link.
 
 ## Variables
 
@@ -8,7 +8,8 @@ Landing page de Agendify Labs. Next.js (App Router), TypeScript y Tailwind CSS. 
 | --- | --- | --- | --- |
 | `NEXT_PUBLIC_WHATSAPP` | Sí | Número en formato internacional: 54, 9, 11 y los 8 dígitos | `5491100000000` |
 | `NEXT_PUBLIC_SITE_URL` | Al conectar el dominio | Dominio final, con `https://`. Se usa en Open Graph, sitemap y robots | `https://example.com` |
-| `GROQ_API_KEY` | No | Clave de Groq para "Armarla con IA". Es secreta | `gsk_...` |
+| `LEADS_WEBHOOK_URL` | Para guardar contactos | URL de la planilla, ver "Contactos". Es secreta | `https://script.google.com/macros/s/.../exec` |
+| `LEADS_SECRET` | Para guardar contactos | Clave larga que comparten la web y la planilla. Es secreta | |
 
 - Si falta el número o no es válido, el build **falla en Vercel** para no publicar un botón roto. En tu computadora solo muestra un aviso.
 - Si falta `NEXT_PUBLIC_SITE_URL`, se usa el dominio de producción que asigna Vercel.
@@ -30,21 +31,23 @@ Antes de publicar: `npm run lint` y `npm run build`.
 - **Colores:** `src/app/globals.css`. La imagen para redes (`src/app/opengraph-image.tsx`) y el logo (`src/components/logo.tsx`) tienen los suyos escritos aparte.
 - **Logo:** el trazado está en `src/components/logo.tsx`. Si cambia, hay que actualizar también `icon.svg`, `favicon.ico` y `apple-icon.png` en `src/app`.
 - **Trabajos y presentación:** `works` y `about`, dentro de `src/content/site.ts`. Las imágenes están en `src/assets/apps`.
-- **Armador de apps:** opciones, colores y mensaje en `builder`, dentro de `src/content/site.ts`. El dibujo está en `src/components/app-builder.tsx`.
+- **Armador de apps:** opciones, colores y mensaje en `builder`, dentro de `src/content/site.ts`. El dibujo está en `src/components/app-builder.tsx`, el formulario en `lead-panel.tsx` y la demo en `demo-app.tsx`.
 
-## IA del armador
+## Contactos
 
-- **Armarla con IA:** el visitante cuenta su idea y la IA completa el armador: nombre, tipo, funciones, color y textos.
-- **¿Por dónde empezar?:** separa qué va en la primera versión, qué puede esperar y qué conviene definir.
+El visitante arma su app, deja sus datos y recibe el link a una demo. Cada contacto queda como una fila en tu planilla y te llega un mail. La demo no se guarda en ningún lado: la app completa viaja en el link.
 
-1. Creá una cuenta en [console.groq.com](https://console.groq.com/keys) y generá una clave. Es Groq, no Grok: son empresas distintas.
-2. Cargala como `GROQ_API_KEY` en `.env.local` y en Vercel. **Nunca** le pongas el prefijo `NEXT_PUBLIC_`, porque quedaría visible para cualquiera.
-3. Volvé a desplegar.
+1. Creá una planilla nueva en [sheets.new](https://sheets.new).
+2. Entrá a **Extensiones > Apps Script**, borrá lo que haya y pegá el contenido de `docs/planilla.gs`.
+3. Guardá, elegí la función `probar` y tocá **Ejecutar**. Aceptá los permisos: tiene que aparecer una fila de prueba en la planilla.
+4. La clave se genera sola. La encontrás en **Configuración del proyecto > Propiedades de la secuencia de comandos**, como `CLAVE`.
+5. Tocá **Implementar > Nueva implementación > Aplicación web**. En **Ejecutar como**, elegí tu cuenta. En **Quién tiene acceso**, elegí **Cualquier persona**: la clave es lo que protege la planilla.
+6. Copiá la URL que termina en `/exec` en `LEADS_WEBHOOK_URL` y la clave en `LEADS_SECRET`, en `.env.local` y en Vercel. Volvé a desplegar.
 
-- El plan gratuito permite 10 pedidos por minuto y 100 por día (diciembre de 2026). Mirá los tuyos en [Limits](https://console.groq.com/settings/limits). Si se agota, el visitante ve un aviso y sigue con las opciones manuales.
-- Cada visitante puede pedir hasta 5 armados y 5 planes cada 10 minutos. Es un freno básico; si hubiera abuso, sumá una regla de rate limit para `/api/` en el firewall de Vercel.
-- El modelo se elige en `src/lib/groq.ts`. Las instrucciones están en `src/lib/idea.ts` y `src/lib/plan.ts`.
-- Cada uso se registra en Analytics como `ai_build` o `ai_plan`, sin el texto de la idea.
+- Si cambiás el código de Apps Script, publicá una versión nueva desde **Implementar > Gestionar implementaciones**.
+- Si la planilla no responde, la persona recibe igual su demo y se le pide que escriba por WhatsApp. En los registros de Vercel aparece "Contacto sin guardar" o "No se pudo guardar".
+- Cada visitante puede enviar hasta 5 formularios cada 10 minutos. Es un freno básico; si hubiera abuso, sumá una regla de rate limit para `/api/contacto` en el firewall de Vercel.
+- El aviso de privacidad está en `privacy`, dentro de `src/content/site.ts`.
 
 ## Desplegar en Vercel
 
@@ -54,7 +57,7 @@ Antes de publicar: `npm run lint` y `npm run build`.
 4. Tocá **Deploy**.
 5. En la pestaña **Analytics** del proyecto, activá Web Analytics y volvé a desplegar.
 
-Los clicks hacia WhatsApp se registran como el evento `whatsapp_click`, con `origin` igual a `contacto`, `armador` o `plan`. Los eventos personalizados requieren un plan pago de Vercel; con el plan gratuito se ven solo las visitas. Conviene confirmarlo en los [precios de Web Analytics](https://vercel.com/docs/analytics/limits-and-pricing).
+Los clicks hacia WhatsApp se registran como el evento `whatsapp_click`, con `origin` igual a `contacto` o `demo`. Cada formulario se registra como `lead` y cada demo compartida, como `demo_share`. Los eventos personalizados requieren un plan pago de Vercel; con el plan gratuito se ven solo las visitas. Conviene confirmarlo en los [precios de Web Analytics](https://vercel.com/docs/analytics/limits-and-pricing).
 
 ## Conectar el dominio
 

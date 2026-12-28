@@ -6,6 +6,7 @@ import radio from "@/assets/apps/radio.webp";
 import { Logo } from "@/components/logo";
 import { MeetingForm } from "@/components/meeting-form";
 import { DraftScreen, RatingScreen, StoreScreen } from "@/components/screens";
+import { SocialIcon } from "@/components/social-icon";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import { Wipe } from "@/components/wipe";
@@ -334,7 +335,25 @@ export default function Home() {
       </main>
       <footer className="bg-tinta text-cielo">
         <div className="container-page">
-          <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-cielo/30 py-7">
+          <ul className="flex flex-wrap gap-x-7 border-t border-cielo/30 pt-5">
+            {site.social.map(
+              ({ id, name, url }) =>
+                url && (
+                  <li key={id}>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2.5 font-extrabold text-blanco hover:underline hover:underline-offset-4"
+                    >
+                      <SocialIcon name={id} />
+                      {name}
+                    </a>
+                  </li>
+                ),
+            )}
+          </ul>
+          <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 pt-4 pb-8">
             <p>{site.contact.credit}</p>
             <a href={`mailto:${site.contact.email}`} className="underline underline-offset-4">
               {site.contact.email}

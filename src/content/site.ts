@@ -192,5 +192,12 @@ export const site = {
     credit: "Hecho por Tobías Bonomo en Buenos Aires",
   },
 
+  /** Redes del pie de página. Las que tienen `url` en null no se muestran. */
+  social: [
+    { id: "instagram", name: "Instagram", url: "https://www.instagram.com/agendify.labs/" },
+    { id: "tiktok", name: "TikTok", url: "https://www.tiktok.com/@agendify.labs" },
+    { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com/in/tobiasbonomo/" },
+  ],
+
   whatsappMessage: "Hola! Tengo una idea para una app",
 } as const;

@@ -31,6 +31,7 @@ Antes de publicar: `npm run lint` y `npm run build`.
 - **Colores:** `src/app/globals.css`. La imagen para redes (`src/app/opengraph-image.tsx`) y el logo (`src/components/logo.tsx`) tienen los suyos escritos aparte.
 - **Logo:** el trazado está en `src/components/logo.tsx`. Si cambia, hay que actualizar también `icon.svg`, `favicon.ico` y `apple-icon.png` en `src/app`.
 - **Trabajos y números:** `works`, dentro de `src/content/site.ts`. Las imágenes están en `src/assets/apps`.
+- **Redes:** `social`, dentro de `src/content/site.ts`. Con `url` en `null` no se muestra.
 - **Reuniones:** días, horarios y feriados en `meeting.schedule`, dentro de `src/content/site.ts`. Se cargan en hora de Buenos Aires y cada visitante los ve en la hora de su país. El código está en `src/components/meeting-form.tsx` y `src/lib/meeting.ts`.
 
 ## Contactos

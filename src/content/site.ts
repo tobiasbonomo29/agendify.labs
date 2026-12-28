@@ -9,14 +9,14 @@ export const site = {
       "¿Tenés una idea para una app y no sabés a quién contratar ni cómo subirla? La diseñamos, la programamos y la publicamos por vos en App Store y Google Play.",
   },
 
-  header: { cta: "Contanos tu idea" },
+  header: { cta: "Pedir reunión" },
 
-  /** El inicio se ve dos veces: dibujado a lápiz y terminado. La barra pasa de uno a otro. */
+  /** El inicio se ve dos veces: en contorno y terminado. La barra pasa de uno a otro. */
   hero: {
     titleIdea: "Tu idea,",
     titleApp: "hecha app.",
-    lead: "¿No sabés a quién contratar ni cómo subirla? La diseñamos, la programamos y la publicamos por vos en App Store y Google Play.",
-    primaryCta: "Contanos tu idea",
+    lead: "¿No sabés a quién contratar? Contanos la idea: la diseñamos, la programamos y la publicamos por vos en App Store y Google Play.",
+    primaryCta: "Pedir una reunión 1 a 1",
     secondaryCta: "Cómo trabajamos",
     slider: "Pasar del dibujo a la app terminada",
     hint: "Mové la barra",
@@ -27,37 +27,60 @@ export const site = {
     rating: { title: "¿Quién fue la figura?", players: [7, 4, 10, 9, 1], chosen: 10, cta: "Votar" },
   },
 
-  /** El formulario es una frase para completar. Las opciones se guardan tal cual en la planilla. */
-  lead: {
-    title: "Contanos tu idea",
-    hello: "Hola, soy",
+  /** Pedido de reunión. La persona elige día y hora, y se confirma por WhatsApp. */
+  meeting: {
+    title: "Una reunión 1\u00a0a\u00a01 y nos ponemos en marcha.",
+    text: "Elegí cuándo te queda bien. Vos contás la idea, nosotros hacemos el resto. Te confirmamos por WhatsApp.",
+    /**
+     * Días y horarios en los que se puede pedir una reunión, en hora de Buenos Aires.
+     * Cada visitante los ve pasados a la hora de su país.
+     */
+    schedule: {
+      /** 1 es lunes y 5 es viernes. */
+      weekdays: [1, 2, 3, 4, 5],
+      hours: ["10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "17:00", "18:00"],
+      daysAhead: 45,
+      /** Feriados y días sin atención, como año-mes-día. */
+      closed: [
+        "2027-01-01",
+        "2027-02-08",
+        "2027-02-09",
+        "2027-03-24",
+        "2027-03-26",
+        "2027-04-02",
+        "2027-05-25",
+        "2027-07-09",
+        "2027-12-08",
+      ],
+    },
+    weekdayNames: ["lu", "ma", "mi", "ju", "vi", "sá", "do"],
+    day: "Elegí el día",
+    previous: "Mes anterior",
+    next: "Mes siguiente",
+    hour: "Horario",
+    pickDay: "Elegí un día para ver los horarios.",
+    dateError: "Elegí un día y un horario.",
     name: "Tu nombre",
-    namePlaceholder: "tu nombre",
-    stage: "En qué etapa estás",
-    stagePlaceholder: "Elegí tu etapa",
-    stages: ["Solo tengo la idea", "Ya tengo un negocio", "Ya tengo el diseño"],
-    start: "Para arrancar:",
-    timing: "Cuándo querés arrancar",
-    timingPlaceholder: "Elegí cuándo",
-    timings: ["Cuanto antes", "En unos meses", "Estoy averiguando"],
-    write: "Escribanme al",
     phone: "Tu WhatsApp",
     phonePlaceholder: "11 1234 5678",
+    phoneAbroadPlaceholder: "Con código de país",
     phoneError: "Escribilo con código de área, por ejemplo 11 1234 5678.",
+    phoneAbroadError: "Escribilo con el código de tu país, por ejemplo +34 612 345 678.",
     idea: "¿Cuál es tu idea?",
-    ideaHint: "Opcional. Con una o dos frases alcanza.",
-    submit: "Quiero que me escriban",
+    ideaHint: "Opcional",
     sending: "Enviando…",
-    error: "No pudimos enviar tus datos. Probá de nuevo en un rato o escribinos por WhatsApp.",
+    error: "No pudimos enviar tu pedido. Probá de nuevo en un rato o escribinos por WhatsApp.",
     consent: "Usamos tus datos solo para contactarte por tu app.",
     privacyLink: "Cómo los cuidamos",
-    doneTitle: "Listo, ya tenemos tus datos",
-    saved:
-      "Te escribimos por WhatsApp para charlar tu idea. Si querés adelantarte, escribinos vos.",
-    notSavedTitle: "No nos llegaron tus datos",
-    notSaved: "Escribinos por WhatsApp y seguimos por ahí.",
+    submit: "Pedir la reunión",
+    doneTitle: "Listo, ya pediste tu reunión",
+    saved: "Te escribimos por WhatsApp para confirmarla. No tenés que preparar nada.",
+    notSavedTitle: "No nos llegó tu pedido",
+    notSaved: "Escribinos por WhatsApp y coordinamos la reunión por ahí.",
     whatsapp: "Escribir por WhatsApp",
-    message: "Hola! Tengo una idea para una app. Soy",
+    message: "Hola! Pedí una reunión para el",
+    /** Así figura en la columna Etapa de la planilla. */
+    sheetLabel: "Pidió una reunión 1 a 1",
   },
 
   privacy: {
@@ -65,7 +88,7 @@ export const site = {
     sections: [
       {
         title: "Qué guardamos",
-        text: "Tu nombre, tu WhatsApp, en qué etapa estás, cuándo querés arrancar y lo que nos cuentes de tu idea.",
+        text: "Tu nombre, tu WhatsApp, el día y la hora que elegiste, tu zona horaria y lo que nos cuentes de tu idea.",
       },
       {
         title: "Para qué",
@@ -116,15 +139,16 @@ export const site = {
     ],
   },
 
-  /** Lista de tareas para publicar. La última queda para el cliente. */
+  /** Lista de tareas de todo el proyecto. La última queda para el cliente. */
   publishing: {
-    title: "¿Y cómo la subo?",
-    lead: "No la subís vos. Publicarla en iPhone y en Android es parte del trabajo.",
+    title: "¿Y yo qué tengo que hacer?",
+    lead: "Traer la idea. Del resto nos ocupamos nosotros, también de publicarla en iPhone y Android.",
     us: "nosotros",
     you: "vos",
     tasks: [
-      "La ficha y los textos",
-      "Las capturas",
+      "El diseño",
+      "La programación",
+      "La ficha, los textos y las capturas",
       "Subirla a App Store",
       "Subirla a Google Play",
       "Los cambios que pida la tienda",
@@ -151,12 +175,12 @@ export const site = {
     sketch: "Algo así, para los partidos de los jueves.",
     prototype: {
       title: "La ves antes",
-      text: "Diseñamos un prototipo para que la pruebes y la ajustemos antes de programar.",
+      text: "Te mostramos el diseño antes de programar. Si algo no te cierra, lo cambiamos.",
     },
     change: "¿El botón puede ser más grande?",
     build: {
       title: "La construimos",
-      text: "La programamos por etapas, para iPhone y Android, con entregas que podés usar y comentar.",
+      text: "La programamos para iPhone y Android y te vamos mostrando cómo avanza.",
     },
   },
 

@@ -10,7 +10,7 @@ type Props = { size: number; line?: boolean; className?: string };
 export function Jersey({ size, line = false, className }: Props) {
   const fill = (color: string) => (line ? "#FFFFFF" : color);
   const outline = line
-    ? { stroke: "#101B3D", strokeWidth: 3.5, strokeLinejoin: "round" as const }
+    ? { stroke: "#101B3D", strokeWidth: 2.4, strokeLinejoin: "round" as const }
     : {};
 
   return (

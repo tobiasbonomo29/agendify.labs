@@ -9,8 +9,10 @@
   --color-tinta: #101b3d;
   --color-azul: #0b66d8;
   --color-rojo: #d62839;
-  --color-cielo: #dce7ff;
-  --color-fondo: #eef2fa;
+  --color-cielo: #e6eefc;
+  --color-fondo: #f6f7f9;
+  --color-linea: #dfe3ea;
+  --color-gris: #56607a;
   --color-blanco: #ffffff;
   --color-negro: #0b0b0f;
 }
@@ -62,29 +64,24 @@
   }
 }
 
-/*
- * A lápiz: todo lo que trae el cliente. El filtro #lapiz tuerce apenas el trazo
- * y se aplica solo al borde, para que el texto siga siendo fácil de leer.
- */
-@utility pencil-box {
+/* Lo que trae el cliente se muestra solo en contorno; lo nuestro, terminado. */
+@utility outline-box {
   position: relative;
 
   &::before {
     content: "";
     position: absolute;
     inset: 0;
-    border: 3px solid currentColor;
+    border: 1.5px solid currentColor;
     border-radius: inherit;
-    filter: url(#lapiz);
     pointer-events: none;
   }
 }
 
-.pencil-text {
+.outline-text {
   color: var(--color-fondo);
-  -webkit-text-stroke: 0.045em var(--color-tinta);
+  -webkit-text-stroke: 0.03em var(--color-tinta);
   paint-order: stroke fill;
-  filter: url(#lapiz);
 }
 
 /* Inicio: la barra pasa del dibujo a la app. --v va de 0 a 100. */
@@ -95,7 +92,7 @@
 }
 
 .wipe {
-  --thumb: 4rem;
+  --thumb: 3.25rem;
   --x: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--v) / 100);
   position: relative;
 }
@@ -109,7 +106,7 @@
 /* El foco del teclado va a la capa de abajo; se copia en la de arriba para que se vea. */
 .wipe:has(> div:first-child a:first-child:focus-visible) .wipe-app a:first-child,
 .wipe:has(> div:first-child a:last-child:focus-visible) .wipe-app a:last-child {
-  outline: 3px solid var(--color-blanco);
+  outline: 3px solid var(--color-azul);
   outline-offset: 3px;
 }
 
@@ -117,16 +114,16 @@
   position: absolute;
   inset-block: 0;
   left: var(--x);
-  width: 4px;
-  margin-left: -2px;
-  background: var(--color-negro);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-tinta);
   pointer-events: none;
 }
 
 .wipe-range {
   position: absolute;
   inset-inline: 0;
-  bottom: 10.6rem;
+  bottom: 12rem;
   width: 100%;
   height: var(--thumb);
   appearance: none;
@@ -139,8 +136,8 @@
     appearance: none;
     width: var(--thumb);
     height: var(--thumb);
-    border-radius: 1.1rem;
-    background: var(--color-negro) var(--braces) center / 62% no-repeat;
+    border-radius: 0.9rem;
+    background: var(--color-tinta) var(--braces) center / 62% no-repeat;
     pointer-events: auto;
     cursor: ew-resize;
   }
@@ -149,8 +146,8 @@
     width: var(--thumb);
     height: var(--thumb);
     border: 0;
-    border-radius: 1.1rem;
-    background: var(--color-negro) var(--braces) center / 62% no-repeat;
+    border-radius: 0.9rem;
+    background: var(--color-tinta) var(--braces) center / 62% no-repeat;
     pointer-events: auto;
     cursor: ew-resize;
   }
@@ -193,40 +190,5 @@
 @keyframes thumb {
   from {
     transform: scale(0);
-  }
-}
-
-/* Trabajos: cada lámina queda fija y la siguiente la tapa, si entra en la pantalla. */
-@media (min-height: 44rem) {
-  .stack > li {
-    position: sticky;
-    top: 4.5rem;
-  }
-}
-
-/* Renglón para completar dentro de la frase del formulario. */
-.blank {
-  appearance: none;
-  border-radius: 0;
-  border-bottom: 4px solid var(--color-tinta);
-  background: transparent;
-  color: var(--color-azul);
-  text-overflow: ellipsis;
-
-  &::placeholder,
-  &:is(select):invalid {
-    color: color-mix(in srgb, var(--color-tinta) 62%, var(--color-blanco));
-    opacity: 1;
-  }
-
-  &:is(select) {
-    padding-right: 1.1em;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101B3D' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")
-      right 0 center / 0.8em no-repeat;
-  }
-
-  & option {
-    font-size: 1rem;
-    color: var(--color-tinta);
   }
 }

@@ -31,11 +31,11 @@ Antes de publicar: `npm run lint` y `npm run build`.
 - **Colores:** `src/app/globals.css`. La imagen para redes (`src/app/opengraph-image.tsx`) y el logo (`src/components/logo.tsx`) tienen los suyos escritos aparte.
 - **Logo:** el trazado está en `src/components/logo.tsx`. Si cambia, hay que actualizar también `icon.svg`, `favicon.ico` y `apple-icon.png` en `src/app`.
 - **Trabajos y números:** `works`, dentro de `src/content/site.ts`. Las imágenes están en `src/assets/apps`.
-- **Formulario de contacto:** textos y opciones en `lead`, dentro de `src/content/site.ts`. El código está en `src/components/lead-form.tsx`.
+- **Reuniones:** días, horarios y feriados en `meeting.schedule`, dentro de `src/content/site.ts`. Se cargan en hora de Buenos Aires y cada visitante los ve en la hora de su país. El código está en `src/components/meeting-form.tsx` y `src/lib/meeting.ts`.
 
 ## Contactos
 
-El visitante deja sus datos en el formulario. Cada contacto queda como una fila en tu planilla y te llega un mail.
+El visitante pide una reunión desde el calendario. Cada pedido queda como una fila en tu planilla y te llega un mail.
 
 1. Creá una planilla nueva en [sheets.new](https://sheets.new).
 2. Entrá a **Extensiones > Apps Script**, borrá lo que haya y pegá el contenido de `docs/planilla.gs`.
@@ -44,6 +44,7 @@ El visitante deja sus datos en el formulario. Cada contacto queda como una fila 
 5. Tocá **Implementar > Nueva implementación > Aplicación web**. En **Ejecutar como**, elegí tu cuenta. En **Quién tiene acceso**, elegí **Cualquier persona**: la clave es lo que protege la planilla.
 6. Copiá la URL que termina en `/exec` en `LEADS_WEBHOOK_URL` y la clave en `LEADS_SECRET`, en `.env.local` y en Vercel. Volvé a desplegar.
 
+- Los pedidos de reunión usan las columnas que ya tenía la planilla: en "Etapa" dice "Pidió una reunión 1 a 1" y en "Cuándo quiere arrancar" están el día y la hora de Buenos Aires y, si el cliente está en otro país, también la suya. El calendario no sabe qué horarios ya están ocupados, por eso cada reunión se confirma por WhatsApp.
 - Los avisos llegan al mail que figura en `AVISOS`, al principio del script. El mail que se ve en la web está en `contact.email`, dentro de `src/content/site.ts`.
 - Si cambiás el código de Apps Script, publicá una versión nueva desde **Implementar > Gestionar implementaciones**.
 - Si la planilla no responde, se le avisa a la persona y se le pide que escriba por WhatsApp. En los registros de Vercel aparece "Contacto sin guardar" o "No se pudo guardar".
@@ -58,7 +59,7 @@ El visitante deja sus datos en el formulario. Cada contacto queda como una fila 
 4. Tocá **Deploy**.
 5. En la pestaña **Analytics** del proyecto, activá Web Analytics y volvé a desplegar.
 
-Los clicks hacia WhatsApp se registran como el evento `whatsapp_click`, con `origin` igual a `contacto` o `formulario`. Cada formulario se registra como `lead`. Los eventos personalizados requieren un plan pago de Vercel; con el plan gratuito se ven solo las visitas. Conviene confirmarlo en los [precios de Web Analytics](https://vercel.com/docs/analytics/limits-and-pricing).
+Los clicks hacia WhatsApp se registran como el evento `whatsapp_click`, con `origin` igual a `contacto` o `reunion`. Cada pedido de reunión se registra como `meeting`. Los eventos personalizados requieren un plan pago de Vercel; con el plan gratuito se ven solo las visitas. Conviene confirmarlo en los [precios de Web Analytics](https://vercel.com/docs/analytics/limits-and-pricing).
 
 ## Conectar el dominio
 

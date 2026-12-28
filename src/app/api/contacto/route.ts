@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { readLead } from "@/lib/lead";
 
 export const maxDuration = 20;
@@ -67,8 +68,9 @@ export async function POST(request: Request) {
   const saved = await saveToSheet({
     nombre: lead.name,
     whatsapp: `https://wa.me/${lead.phone}`,
-    etapa: lead.stage,
-    cuando: lead.timing,
+    // Los nombres de las columnas son los que ya tiene la planilla.
+    etapa: site.meeting.sheetLabel,
+    cuando: `Reunión: ${lead.when}`,
     idea: lead.idea,
   });
   return Response.json({ saved });

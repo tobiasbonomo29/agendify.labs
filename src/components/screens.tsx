@@ -7,7 +7,7 @@ export function RatingScreen() {
 
   return (
     <Phone>
-      <div className="flex h-52 items-end justify-center bg-rojo">
+      <div className="flex h-52 items-end justify-center bg-azul">
         <Jersey size={168} />
       </div>
       <div className="px-5 pt-5 text-center">
@@ -16,7 +16,7 @@ export function RatingScreen() {
           {players.map((player) => (
             <span
               key={player}
-              className={`grid size-9 place-items-center rounded-full font-extrabold ${player === chosen ? "bg-rojo text-blanco" : "bg-cielo"}`}
+              className={`grid size-9 place-items-center rounded-full font-extrabold ${player === chosen ? "bg-azul text-blanco" : "bg-cielo"}`}
             >
               {player}
             </span>
@@ -38,7 +38,7 @@ export function StoreScreen({ store }: { store: "appStore" | "googlePlay" }) {
       <div className="px-4 pt-14">
         <div className="flex items-center gap-3">
           <div
-            className={`grid size-20 shrink-0 place-items-end justify-center overflow-hidden bg-rojo ${isApple ? "rounded-[1.25rem]" : "rounded-full"}`}
+            className={`grid size-20 shrink-0 place-items-end justify-center overflow-hidden bg-azul ${isApple ? "rounded-[1.25rem]" : "rounded-full"}`}
           >
             <Jersey size={isApple ? 74 : 66} />
           </div>
@@ -51,13 +51,13 @@ export function StoreScreen({ store }: { store: "appStore" | "googlePlay" }) {
           className={
             isApple
               ? "mt-5 w-28 rounded-full bg-azul py-2 text-center text-sm font-extrabold text-blanco"
-              : "mt-5 rounded-lg bg-[#0F7B4F] py-2.5 text-center text-sm font-extrabold text-blanco"
+              : "mt-5 rounded-lg bg-azul py-2.5 text-center text-sm font-extrabold text-blanco"
           }
         >
           {listing.action}
         </p>
         <div className="mt-6 flex gap-2.5">
-          <div className="flex h-60 w-32 shrink-0 items-end justify-center overflow-hidden rounded-2xl bg-azul">
+          <div className="flex h-60 w-32 shrink-0 items-end justify-center overflow-hidden rounded-2xl bg-cielo">
             <Jersey size={124} />
           </div>
           <svg viewBox="0 0 128 240" className="h-60 w-32 shrink-0 rounded-2xl bg-cielo">
@@ -70,7 +70,7 @@ export function StoreScreen({ store }: { store: "appStore" | "googlePlay" }) {
               stroke="#0B66D8"
               strokeWidth="5"
             />
-            <circle cx="102" cy="150" r="9" fill="#D62839" stroke="#FFFFFF" strokeWidth="4" />
+            <circle cx="102" cy="150" r="9" fill="#0B66D8" stroke="#FFFFFF" strokeWidth="4" />
           </svg>
         </div>
       </div>
@@ -78,19 +78,7 @@ export function StoreScreen({ store }: { store: "appStore" | "googlePlay" }) {
   );
 }
 
-/** Trazo irregular, como hecho a mano. Se define una sola vez por página. */
-export function PencilFilter() {
-  return (
-    <svg className="absolute size-0" aria-hidden="true">
-      <filter id="lapiz" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4" />
-        <feDisplacementMap in="SourceGraphic" scale="9" />
-      </filter>
-    </svg>
-  );
-}
-
-/** La pantalla de votación antes de existir: a mano alzada o como prototipo. */
+/** La pantalla de votación antes de existir: solo el contorno o como prototipo. */
 export function DraftScreen({ stage }: { stage: "sketch" | "prototype" }) {
   const sketch = stage === "sketch";
 
@@ -98,10 +86,9 @@ export function DraftScreen({ stage }: { stage: "sketch" | "prototype" }) {
     <div aria-hidden="true" className="relative h-[568px] w-[262px] shrink-0">
       <svg viewBox="0 0 262 568" className="size-full overflow-visible">
         <g
-          filter={sketch ? "url(#lapiz)" : undefined}
           fill={sketch ? "none" : "#FFFFFF"}
           stroke="#101B3D"
-          strokeWidth="3"
+          strokeWidth="2"
           strokeLinecap="round"
         >
           <rect x="2" y="2" width="258" height="564" rx="42" />
@@ -110,7 +97,7 @@ export function DraftScreen({ stage }: { stage: "sketch" | "prototype" }) {
           ) : (
             <path
               d="M3.500 216V44A40.500 40.500 0 0 1 44 3.500h174A40.500 40.500 0 0 1 258.500 44v172Z"
-              fill="#DCE7FF"
+              fill="#E6EEFC"
               stroke="none"
             />
           )}
@@ -118,11 +105,9 @@ export function DraftScreen({ stage }: { stage: "sketch" | "prototype" }) {
             <Jersey size={168} line />
           </svg>
           <path
-            d={
-              sketch ? "M52 246c50-6 100 4 158-2M80 268c40 4 70-4 104 0" : "M52 246h158M80 268h102"
-            }
+            d="M52 246h158M80 268h102"
             stroke={sketch ? "#101B3D" : "#B9D0FB"}
-            strokeWidth={sketch ? 3 : 12}
+            strokeWidth={sketch ? 2 : 12}
           />
           {[0, 1, 2, 3, 4].map((n) => (
             <circle key={n} cx={55 + n * 38} cy="308" r="13" />
@@ -134,7 +119,7 @@ export function DraftScreen({ stage }: { stage: "sketch" | "prototype" }) {
             height="50"
             rx="12"
             fill={sketch ? "none" : "#0B66D8"}
-            stroke={sketch ? "#D62839" : "none"}
+            stroke={sketch ? "#101B3D" : "none"}
           />
         </g>
       </svg>
